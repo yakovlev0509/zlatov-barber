@@ -49,14 +49,14 @@
 
   function applyLinks() {
     var L = links();
-    ['heroCta', 'bookCta', 'stickyCta', 'hdrCta'].forEach(function (id) { setLink(id, L.booking); });
+    ['heroCta', 'bookCta', 'stickyCta', 'hdrCta', 'megaCta'].forEach(function (id) { setLink(id, L.booking); });
     setLink('igCta', L.ig);
     setLink('stickyIg', L.ig);
     setLink('waCta', L.wa);
     setLink('stickyWa', L.wa);
     setLink('telCta', L.tel);
     setLink('mapLink', L.map);
-    setLink('kyoneLink', C.contacts.partnerUrl || '');
+    setLink('academyCta', L.ig);
 
     var ig = document.getElementById('igLink');
     if (ig && L.igProfile) { ig.href = L.igProfile; ig.textContent = '@' + C.contacts.instagram; }
@@ -77,31 +77,63 @@
     return e;
   }
 
-  /* Строка прайса собрана как строка меню:
-     название — точечное заполнение — цена, описание вторым уровнем. */
+  /* Строка прайса — аккордеон: название, время и цена видны всегда,
+     описание и ссылка на запись раскрываются по клику. */
+  var openSvc = 0;
   function renderServices() {
     var box = document.getElementById('svcs');
     if (!box) return;
     box.innerHTML = '';
+    var t = C.i18n[lang];
 
-    C.services.forEach(function (s) {
-      var li = el('li', 'svc');
+    C.services.forEach(function (s, i) {
+      var li = el('li', 'svc' + (i === openSvc ? ' is-open' : ''));
+      var id = 'svc-body-' + i;
 
-      var line = el('div', 'svc__line');
-      line.appendChild(el('h3', 'svc__name', s.name[lang] || s.name.bg));
-      line.appendChild(el('span', 'svc__dots'));
+      var head = el('button', 'svc__head');
+      head.type = 'button';
+      head.setAttribute('aria-expanded', i === openSvc ? 'true' : 'false');
+      head.setAttribute('aria-controls', id);
 
-      var price = el('p', 'svc__price');
-      price.appendChild(el('span', 'svc__eur', s.price + ' €'));
-      if (s.priceBgn) price.appendChild(el('span', 'svc__bgn', s.priceBgn.toFixed(2) + ' лв'));
-      line.appendChild(price);
-      li.appendChild(line);
+      head.appendChild(el('span', 'svc__idx', (i < 9 ? '0' : '') + (i + 1)));
+      head.appendChild(el('h3', 'svc__name', s.name[lang] || s.name.bg));
 
-      var foot = el('div', 'svc__foot');
-      foot.appendChild(el('p', 'svc__time', fmtDuration(s.mins)));
+      var price = el('span', 'svc__price');
+      var num = el('span', 'svc__eur', String(s.price));
+      num.setAttribute('data-count', s.price);
+      price.appendChild(num);
+      price.appendChild(document.createTextNode(' €'));
+      if (s.priceBgn) price.appendChild(el('small', null, s.priceBgn.toFixed(2) + ' лв'));
+      head.appendChild(price);
+
+      var time = el('span', 'svc__time');
+      time.appendChild(el('span', 'svc__plus'));
+      time.appendChild(document.createTextNode(fmtDuration(s.mins)));
+      head.appendChild(time);
+      li.appendChild(head);
+
+      var body = el('div', 'svc__body');
+      body.id = id;
+      var inner = el('div', 'svc__inner');
       var d = s.desc && (s.desc[lang] || s.desc.bg);
-      if (d) foot.appendChild(el('p', 'svc__desc', d));
-      li.appendChild(foot);
+      if (d) inner.appendChild(el('p', 'svc__desc', d));
+      if (C.contacts.booking) {
+        var a = el('a', 'svc__book', t.svcBook);
+        a.href = C.contacts.booking; a.target = '_blank'; a.rel = 'noopener';
+        inner.appendChild(a);
+      }
+      body.appendChild(inner);
+      li.appendChild(body);
+
+      head.addEventListener('click', function () {
+        var was = li.classList.contains('is-open');
+        box.querySelectorAll('.svc.is-open').forEach(function (o) {
+          o.classList.remove('is-open');
+          o.querySelector('.svc__head').setAttribute('aria-expanded', 'false');
+        });
+        if (!was) { li.classList.add('is-open'); head.setAttribute('aria-expanded', 'true'); openSvc = i; }
+        else openSvc = -1;
+      });
 
       box.appendChild(li);
     });
@@ -125,19 +157,24 @@
       var img = document.createElement('img');
       img.src = 'images/' + w.src + '-460.webp';
       img.srcset = 'images/' + w.src + '-460.webp 460w, images/' + w.src + '-720.webp 720w';
-      img.sizes = '(min-width:900px) 32vw, 48vw';
+      img.sizes = '(min-width:1280px) 400px, (min-width:640px) 31vw, 46vw';
       img.width = w.w; img.height = w.h;
       img.loading = 'lazy';
       img.decoding = 'async';
       img.alt = (w.alt && (w.alt[lang] || w.alt.bg)) || '';
-      fig.appendChild(img);
+      var frame = el('div', 'work__frame');
+      frame.appendChild(img);
+      fig.appendChild(frame);
 
-      /* подпись как в каталоге — короткая, фактическая */
       var cap = w.cap && (w.cap[lang] || w.cap.bg);
-      if (cap) fig.appendChild(el('figcaption', null, cap));
+      if (cap) {
+        var fc = el('figcaption');
+        fc.appendChild(el('b', null, 'N°' + (i < 9 ? '0' : '') + (i + 1)));
+        fc.appendChild(el('span', null, cap));
+        fig.appendChild(fc);
+      }
 
       box.appendChild(fig);
-      if (i === 0) img.loading = 'eager';
     });
   }
 
@@ -214,10 +251,19 @@
 
     document.querySelectorAll('[data-i18n]').forEach(function (el) {
       var v = t[el.getAttribute('data-i18n')];
-      if (v == null) return;
-      if (v.indexOf('<br>') > -1) el.innerHTML = v;   // только имя в hero
-      else el.textContent = v;
+      if (v == null || typeof v !== 'string') return;
+      el.textContent = v.replace(/<br>/g, ' ');
     });
+
+    renderName(t.heroName);
+    renderTape(t.tape);
+    renderStats(t);
+
+    var mega = document.querySelector('.mega__txt');
+    if (mega) mega.setAttribute('data-text', mega.textContent);
+
+    var hint = document.querySelector('#heroHint [data-i18n]');
+    if (hint && window.matchMedia('(pointer:coarse)').matches) hint.textContent = t.heroHintTouch;
 
     document.querySelectorAll('[data-i18n-attr]').forEach(function (el) {
       el.getAttribute('data-i18n-attr').split(',').forEach(function (pair) {
@@ -276,6 +322,54 @@
     }
   }
 
+  /* Имя в hero: две строки, каждая буква в своём span — для анимации входа.
+     Для читалок имя целиком лежит в aria-label. */
+  function renderName(v) {
+    var h = document.getElementById('heroName');
+    if (!h || !v) return;
+    h.innerHTML = '';
+    h.setAttribute('aria-label', v.replace(/<br>/g, ' '));
+    v.split('<br>').forEach(function (part) {
+      var line = el('span', 'hero__line');
+      line.setAttribute('aria-hidden', 'true');
+      Array.prototype.forEach.call(part, function (ch) { line.appendChild(el('span', 'hero__ch', ch)); });
+      h.appendChild(line);
+    });
+  }
+
+  /* Бегущая лента: список слов из config, между ними ножницы. Дублируется для бесшовного цикла. */
+  function renderTape(items) {
+    var row = document.getElementById('tape');
+    if (!row || !items || !items.length) return;
+    var sc = '<svg class="scis" viewBox="0 0 64 32"><use href="#scis"/></svg>';
+    var once = items.map(function (w) {
+      return '<span class="tape__item">' + String(w).replace(/[<>&]/g, '') + sc + '</span>';
+    }).join('');
+    row.innerHTML = once + once + once + once;
+  }
+
+  /* Цифры в «За мен» считаются из данных — не разъедутся с прайсом */
+  function renderStats(t) {
+    var box = document.getElementById('stats');
+    if (!box) return;
+    var ps = C.services.map(function (s) { return s.price; });
+    var data = [
+      [C.master.since, t.statSince],
+      [C.services.length, t.statServices],
+      [LANGS.length, t.statLangs],
+      [Math.min.apply(null, ps), t.statFrom]
+    ];
+    box.innerHTML = '';
+    data.forEach(function (d) {
+      var w = el('div', 'stat');
+      w.appendChild(el('dt', null, d[1]));
+      var dd = el('dd', null, String(d[0]));
+      dd.setAttribute('data-count', d[0]);
+      w.appendChild(dd);
+      box.appendChild(w);
+    });
+  }
+
   function setLang(next) {
     lang = next;
     try { localStorage.setItem('zl-lang', next); } catch (e) {}
@@ -284,6 +378,8 @@
     renderWorks();
     renderReviews();
     applyLinks();
+    /* fx.js слушает это событие и заново подключает анимации к новым узлам */
+    document.dispatchEvent(new CustomEvent('zl:render', { detail: { lang: lang } }));
   }
 
   /* ---------- 6. Меню ----------------------------------------------------- */
@@ -353,28 +449,10 @@
       if (tick) return;
       tick = true;
       requestAnimationFrame(function () {
-        hdr.classList.toggle('is-stuck', window.scrollY > 8);
+        hdr.classList.toggle('is-stuck', window.scrollY > 24);
         tick = false;
       });
     }, { passive: true });
-  }
-
-  function initReveal() {
-    if (!('IntersectionObserver' in window)) return;
-    if (window.matchMedia('(prefers-reduced-motion:reduce)').matches) return;
-
-    var targets = document.querySelectorAll('.sec, .ftr');
-    targets.forEach(function (el) { el.classList.add('reveal'); });
-
-    var io = new IntersectionObserver(function (entries) {
-      entries.forEach(function (en) {
-        if (!en.isIntersecting) return;
-        en.target.classList.add('is-in');
-        io.unobserve(en.target);
-      });
-    }, { rootMargin: '0px 0px -8% 0px', threshold: 0.06 });
-
-    targets.forEach(function (el) { io.observe(el); });
   }
 
   function initLangButtons() {
@@ -391,5 +469,4 @@
   initLangButtons();
   initMenu();
   initHeaderShadow();
-  initReveal();
 })();

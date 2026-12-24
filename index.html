@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#08161A">
+<meta name="theme-color" content="#0C0B09">
 
 <!-- ПРЕВЬЮ: закрыто от поисковиков. УДАЛИТЬ ЭТИ ДВЕ СТРОКИ ПРИ ПЕРЕДАЧЕ САЙТУ ВЛАДЕЛЬЦУ -->
 <meta name="robots" content="noindex, nofollow">
@@ -41,9 +41,10 @@
 
 <link rel="preload" as="font" type="font/woff2" href="fonts/onest-cyrillic.woff2" crossorigin>
 <link rel="preload" as="font" type="font/woff2" href="fonts/onest-latin.woff2" crossorigin>
-<link rel="preload" as="image" href="images/fade.svg" fetchpriority="high">
-<link rel="preload" as="image" href="images/hero-720.webp" imagesrcset="images/hero-540.webp 540w, images/hero-720.webp 720w, images/hero-860.webp 860w, images/hero-1080.webp 1080w" imagesizes="(min-width:900px) 40vw, calc(100vw - 2.5rem)" fetchpriority="high">
+<link rel="preload" as="font" type="font/woff2" href="fonts/sofiaxc-cyrillic.woff2" crossorigin>
+<link rel="preload" as="image" href="images/vlad-800.webp" imagesrcset="images/vlad-540.webp 540w, images/vlad-800.webp 800w, images/vlad-1080.webp 1080w" imagesizes="(min-width:900px) 34vw, 78vw" fetchpriority="high">
 <link rel="stylesheet" href="styles.css">
+<script>(function(d){d.className+=" js";setTimeout(function(){if(!/\bfx\b/.test(d.className))d.className+=" fx-fail";},2500);})(document.documentElement);</script>
 
 <script type="application/ld+json">
 {
@@ -97,11 +98,37 @@
 <body>
 <a class="skip" href="#main" data-i18n="skip">Към съдържанието</a>
 
+<!-- Ножницы-индикатор прокрутки: режут страницу сверху вниз (только десктоп) -->
+<div class="rail" id="rail" aria-hidden="true">
+  <span class="rail__cut"></span>
+  <svg class="scis rail__scis" viewBox="0 0 64 32" width="30" height="15"><use href="#scis"/></svg>
+</div>
+
+<!-- Общие SVG-символы: ножницы и машинка -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <symbol id="scis" viewBox="0 0 64 32">
+      <g class="scis__a"><path d="M24 14.2 62 16 26 19.2Z" fill="currentColor"/><path d="M26 16.5 13 22" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><circle cx="8.5" cy="24.5" r="5" fill="none" stroke="currentColor" stroke-width="2.2"/></g>
+      <g class="scis__b"><path d="M24 17.8 62 16 26 12.8Z" fill="currentColor"/><path d="M26 15.5 13 10" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><circle cx="8.5" cy="7.5" r="5" fill="none" stroke="currentColor" stroke-width="2.2"/></g>
+      <circle cx="26" cy="16" r="1.6" fill="var(--ink,#0C0B09)"/>
+    </symbol>
+  </defs>
+</svg>
+
 <header class="hdr" id="hdr">
   <a class="hdr__logo" href="#top" aria-label="Vladyslav Zlatov">
-    <span class="hdr__logo-mark" aria-hidden="true"></span>
+    <svg class="scis hdr__mark" viewBox="0 0 64 32" width="26" height="13" aria-hidden="true"><use href="#scis"/></svg>
     ZLATOV
   </a>
+
+  <nav class="nav" id="nav" aria-label="Основна навигация">
+    <a href="#services" data-i18n="navServices">Услуги</a>
+    <a href="#work" data-i18n="navWork">Работи</a>
+    <a href="#academy" data-i18n="navAcademy">Обучения</a>
+    <a href="#about" data-i18n="navAbout">За мен</a>
+    <a href="#reviews" id="navReviews" class="is-hidden" data-i18n="navReviews">Отзиви</a>
+    <a href="#contact" data-i18n="navContact">Контакти</a>
+  </nav>
 
   <div class="hdr__right">
     <div class="lang" role="group" aria-label="Език / Language">
@@ -109,64 +136,65 @@
       <button type="button" class="lang__btn" data-lang="ru" lang="ru" aria-pressed="false">RU</button>
       <button type="button" class="lang__btn" data-lang="en" lang="en" aria-pressed="false">EN</button>
     </div>
-
     <a class="btn btn--primary hdr__cta" id="hdrCta" href="#" target="_blank" rel="noopener" data-i18n="ctaShort">Запази час</a>
-
     <button type="button" class="burger" id="burger" aria-expanded="false" aria-controls="nav" data-i18n-attr="aria-label:menuOpen" aria-label="Отвори менюто">
       <span aria-hidden="true"></span><span aria-hidden="true"></span>
     </button>
   </div>
-
-  <nav class="nav" id="nav" aria-label="Основна навигация">
-    <a href="#services" data-i18n="navServices">Услуги</a>
-    <a href="#work" data-i18n="navWork">Работи</a>
-    <a href="#academy" data-i18n="navAcademy">Обучения</a>
-    <a href="#kyone" data-i18n="navKyone">Kyone</a>
-    <a href="#about" data-i18n="navAbout">За мен</a>
-    <a href="#reviews" id="navReviews" class="is-hidden" data-i18n="navReviews">Отзиви</a>
-    <a href="#contact" data-i18n="navContact">Контакти</a>
-  </nav>
 </header>
 
 <main id="main">
 
   <!-- ================= HERO =================
-       Первый экран построен как топографическая карта:
-       изолинии = переход длины, шкала слева = размеры насадок,
-       имя стоит внутри поля и разрывает линии, как подпись места на карте. -->
+       «Златният преход». Фон — живое поле волос на canvas: машинка проходит
+       по нему и выстригает фейд. Курсор в этой секции тоже работает как машинка. -->
   <section class="hero" id="top">
-    <!-- Поле изолиний и шкала насадок — чистая графика, для читалок скрыта -->
-    <div class="hero__map" aria-hidden="true">
-      <div class="hero__field"></div>
-      <ul class="scale">
-        <li style="--y:95.9%"><span>0</span></li>
-        <li style="--y:87.7%"><span>0.5</span></li>
-        <li style="--y:76.0%"><span>1</span></li>
-        <li style="--y:59.5%"><span>1.5</span></li>
-        <li style="--y:37.0%"><span>2</span></li>
-        <li style="--y:12.4%"><span>3</span></li>
-      </ul>
+    <canvas class="hero__hair" id="hair" aria-hidden="true"></canvas>
+
+    <!-- шкала насадок: 0 внизу, 3 наверху — как длина в фейде -->
+    <ul class="scale" aria-hidden="true">
+      <li style="--y:14%"><span>3</span></li>
+      <li style="--y:34%"><span>2</span></li>
+      <li style="--y:52%"><span>1.5</span></li>
+      <li style="--y:68%"><span>1</span></li>
+      <li style="--y:82%"><span>0.5</span></li>
+      <li style="--y:94%"><span>0</span></li>
+    </ul>
+
+    <!-- машинка: едет сама при загрузке, потом ходит за курсором -->
+    <div class="clipper" id="clipper" aria-hidden="true">
+      <svg viewBox="0 0 48 120" width="48" height="120" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round">
+        <path d="M8 4h32M10 4v9M14 4v9M18 4v9M22 4v9M26 4v9M30 4v9M34 4v9M38 4v9"/>
+        <path d="M6 13h36v10l-3 6v70a14 14 0 0 1-14 14h-2a14 14 0 0 1-14-14V29l-3-6z" fill="var(--ink)"/>
+        <path d="M9 29h30M18 44h12M24 58v22" />
+        <circle cx="24" cy="92" r="4"/>
+      </svg>
     </div>
 
     <div class="hero__text">
-      <h1 class="hero__name" data-i18n="heroName">Владислав<br>Златов</h1>
-      <p class="hero__lead" data-i18n="heroLead">Chief barber. Уча барбери. Амбасадор на Kyone.</p>
+      <p class="hero__kick"><span data-i18n="heroKick">Chief barber · Варна</span><i aria-hidden="true"></i><span data-i18n="heroSince">от 2022</span></p>
+      <h1 class="hero__name" id="heroName" data-i18n="heroName">Владислав<br>Златов</h1>
+      <p class="hero__lead" data-i18n="heroLead">Чисти преходи, брада, която стои сама, и кралско бръснене. Стрижа и уча барбери.</p>
       <div class="hero__act">
-        <a class="btn btn--primary hero__cta" id="heroCta" href="#" target="_blank" rel="noopener" data-i18n="cta">Запази час</a>
+        <a class="btn btn--primary btn--xl hero__cta" id="heroCta" href="#" target="_blank" rel="noopener"><span data-i18n="cta">Запази час</span><svg class="scis btn__scis" viewBox="0 0 64 32" width="28" height="14" aria-hidden="true"><use href="#scis"/></svg></a>
         <p class="hero__from"><span data-i18n="heroFrom">от</span> <b>25 €</b></p>
       </div>
     </div>
 
     <figure class="hero__fig">
-      <img src="images/hero-720.webp"
-           srcset="images/hero-540.webp 540w, images/hero-720.webp 720w, images/hero-860.webp 860w, images/hero-1080.webp 1080w"
-           sizes="(min-width:900px) 40vw, calc(100vw - 4.25rem)"
-           width="1035" height="1380"
-           fetchpriority="high" decoding="async"
-           alt="Владислав Златов гледа работата на барбер в залата, Варна">
+      <div class="hero__mirror">
+        <img src="images/vlad-800.webp"
+             srcset="images/vlad-540.webp 540w, images/vlad-800.webp 800w, images/vlad-1080.webp 1080w"
+             sizes="(min-width:900px) 34vw, 78vw"
+             width="1080" height="1440"
+             fetchpriority="high" decoding="async"
+             alt="Портрет на барбера Владислав Златов, Варна">
+      </div>
+      <figcaption class="hero__tag"><span>N°1</span> <span data-i18n="heroTag">Варна, брегът</span></figcaption>
     </figure>
 
-    <!-- Легенда карты: живёт по нижнему краю, как на настоящей карте -->
+    <p class="hero__hint" id="heroHint" aria-hidden="true"><span class="hero__hint-dot"></span><span data-i18n="heroHint">Прокарай курсора — направи фейд</span></p>
+
     <dl class="legend">
       <div>
         <dt data-i18n="legServices">Услуги</dt>
@@ -177,112 +205,100 @@
         <dd id="legPlaceVal">Варна · 43.2048° N 27.9175° E</dd>
       </div>
       <div>
-        <dt data-i18n="legSince">От</dt>
-        <dd>2022</dd>
+        <dt data-i18n="legLang">Езици</dt>
+        <dd>BG · RU · EN</dd>
       </div>
     </dl>
   </section>
 
-  <!-- ================= УСЛУГИ ================= -->
-  <section class="sec sec--services" id="services">
-    <div class="sec__head">
-      <h2 class="sec__title" data-i18n="servicesTitle">Услуги и цени</h2>
-      <p class="sec__meta" id="svcsRange">25 — 45 €</p>
-      <p class="sec__note" data-i18n="servicesNote">Цените са крайни. Плащане на място.</p>
+  <!-- Лента: бегущая строка в золоте, по краям — полосы барбер-пола -->
+  <div class="tape" aria-hidden="true">
+    <div class="tape__in">
+      <div class="tape__row" id="tape"></div>
     </div>
+  </div>
 
-    <ol class="svcs" id="svcs"></ol>
+  <!-- ================= УСЛУГИ (светлая секция, как печатный прайс) ================= -->
+  <div class="fade fade--in" aria-hidden="true"></div>
+  <section class="paper" id="services">
+    <div class="sec sec--services">
+      <div class="sec__head">
+        <p class="sec__num">01</p>
+        <h2 class="sec__title" data-i18n="servicesTitle">Услуги и цени</h2>
+        <p class="sec__meta" id="svcsRange">25 — 45 €</p>
+        <p class="sec__note" data-i18n="servicesNote">Цените са крайни. Плащане на място.</p>
+      </div>
 
-    <noscript>
-      <ul class="svcs-fallback">
-        <li>Мъжко подстригване — 60 мин — 30 € (58.67 лв)</li>
-        <li>Мъжко подстригване за дълга коса — 60 мин — 35 € (68.45 лв)</li>
-        <li>Подстригване и камуфлиране на коса — 90 мин — 45 € (88.01 лв)</li>
-        <li>Едновременно подстригване за баща и син — 60 мин — 45 € (88.01 лв)</li>
-        <li>Кралско оформяне на брада — 45 мин — 25 € (48.90 лв)</li>
-        <li>Оформяне и камуфлиране на брада — 60 мин — 35 € (68.45 лв)</li>
-        <li>Кралско бръснене — 30 мин — 25 € (48.90 лв)</li>
-      </ul>
-    </noscript>
+      <ol class="svcs" id="svcs"></ol>
+
+      <noscript>
+        <ul class="svcs-fallback">
+          <li>Мъжко подстригване — 60 мин — 30 € (58.67 лв)</li>
+          <li>Мъжко подстригване за дълга коса — 60 мин — 35 € (68.45 лв)</li>
+          <li>Подстригване и камуфлиране на коса — 90 мин — 45 € (88.01 лв)</li>
+          <li>Едновременно подстригване за баща и син — 60 мин — 45 € (88.01 лв)</li>
+          <li>Кралско оформяне на брада — 45 мин — 25 € (48.90 лв)</li>
+          <li>Оформяне и камуфлиране на брада — 60 мин — 35 € (68.45 лв)</li>
+          <li>Кралско бръснене — 30 мин — 25 € (48.90 лв)</li>
+        </ul>
+      </noscript>
+    </div>
   </section>
+  <div class="fade fade--out" aria-hidden="true"></div>
 
   <!-- ================= РАБОТИ ================= -->
   <section class="sec sec--work" id="work">
     <div class="sec__head">
+      <p class="sec__num">02</p>
       <h2 class="sec__title" data-i18n="workTitle">Работи</h2>
       <p class="sec__meta" data-i18n="workMeta">Варна</p>
-      <p class="sec__note" data-i18n="workNote">Кадри от стола и от сцената. Без чужди снимки.</p>
+      <p class="sec__note" data-i18n="workNote">Кадри от стола. Без чужди снимки.</p>
     </div>
     <div class="grid" id="works"></div>
   </section>
 
-  <!-- ================= ОБУЧЕНИЯ ================= -->
-  <section class="sec sec--academy" id="academy">
-    <figure class="academy__fig">
+  <div class="cut" aria-hidden="true"><span class="cut__dash"></span><span class="cut__done"></span><svg class="scis cut__scis" viewBox="0 0 64 32" width="44" height="22"><use href="#scis"/></svg></div>
+
+  <!-- ================= ОБУЧЕНИЯ: сцена и прожектор ================= -->
+  <section class="stage" id="academy">
+    <div class="stage__light" aria-hidden="true"></div>
+    <figure class="stage__fig">
       <img src="images/stage-solo-420.webp"
-           srcset="images/stage-solo-420.webp 420w, images/stage-solo-640.webp 640w"
-           sizes="(min-width:900px) 34vw, 86vw"
-           width="620" height="826" loading="lazy" decoding="async"
+           srcset="images/stage-solo-420.webp 336w, images/stage-solo-640.webp 512w"
+           sizes="(min-width:900px) 30vw, 70vw"
+           width="512" height="853" loading="lazy" decoding="async"
            alt="Владислав Златов води семинар за барбери на сцена">
     </figure>
-    <div class="academy__text">
+    <div class="stage__text">
       <div class="sec__head">
+        <p class="sec__num">03</p>
         <h2 class="sec__title" data-i18n="academyTitle">Уча барбери</h2>
-        <p class="sec__meta" data-i18n="academyTag">Kyone · амбасадор</p>
+        <p class="sec__meta" data-i18n="academyTag">Семинари и академии</p>
       </div>
       <p class="lead" data-i18n="academyLead">Освен зад стола стоя и на сцената.</p>
-      <p data-i18n="academyText">Водя семинари и академии за барбери — показвам техники, работя на живо пред зала и помагам на начинаещи да излязат от нивото, на което са заседнали. Лице съм на Kyone Clippers и работя с техния инструмент всеки ден.</p>
+      <p data-i18n="academyText">Водя семинари и академии за барбери — показвам техники, работя на живо пред зала и помагам на начинаещи да излязат от нивото, на което са заседнали.</p>
+      <a class="btn btn--ghost" id="academyCta" href="#" target="_blank" rel="noopener" data-i18n="academyCta">Питай за обучение</a>
     </div>
-  </section>
-
-  <!-- ================= KYONE =================
-       Партнёрство вынесено отдельной секцией: логотип показан ровно так,
-       как его отдаёт бренд, на своей белой подложке. Ничего не перекрашено. -->
-  <section class="sec sec--kyone" id="kyone">
-    <div class="kyone__text">
-      <div class="sec__head">
-        <h2 class="sec__title" data-i18n="kyoneTitle">Амбасадор на Kyone</h2>
-        <p class="sec__meta" data-i18n="kyoneMeta">Kyone Clippers</p>
-      </div>
-      <p class="lead" data-i18n="kyoneLead">Лице съм на Kyone Clippers.</p>
-      <p data-i18n="kyoneText">С техния инструмент работя всеки ден — и зад стола, и на сцената, когато показвам техники на семинарите.</p>
-
-      <a class="plate" id="kyoneLink" href="https://www.kyone.com/" target="_blank" rel="noopener">
-        <span class="plate__card">
-          <img src="images/kyone-mark-520.webp"
-               srcset="images/kyone-mark-520.webp 520w, images/kyone-mark-760.webp 760w"
-               sizes="(min-width:900px) 19rem, 60vw"
-               width="1530" height="640" loading="lazy" decoding="async"
-               alt="Kyone Clippers">
-        </span>
-        <span class="plate__go" data-i18n="kyoneGo">kyone.com</span>
-      </a>
-    </div>
-
-    <figure class="kyone__fig">
-      <img src="images/kyone-tools-560.webp"
-           srcset="images/kyone-tools-560.webp 560w, images/kyone-tools-900.webp 900w"
-           sizes="(min-width:900px) 42vw, 100vw"
-           width="1380" height="1725" loading="lazy" decoding="async"
-           alt="Машинки Kyone Ultima Iron и Kyone Zero">
-    </figure>
   </section>
 
   <!-- ================= ЗА МЕН ================= -->
   <section class="sec sec--about" id="about">
     <figure class="about__fig">
-      <img src="images/portrait-540.webp"
-           srcset="images/portrait-540.webp 540w, images/portrait-860.webp 860w"
-           sizes="(min-width:900px) 32vw, 78vw"
-           width="1080" height="1350" loading="lazy" decoding="async"
-           alt="Портрет на барбера Владислав Златов, Варна">
+      <img src="images/shop-720.webp"
+           srcset="images/shop-540.webp 540w, images/shop-720.webp 720w, images/shop-860.webp 860w, images/shop-1080.webp 1080w"
+           sizes="(min-width:900px) 38vw, 90vw"
+           width="1080" height="1440" loading="lazy" decoding="async"
+           alt="Владислав Златов гледа работата на барбер в залата, Варна">
     </figure>
     <div class="about__text">
       <div class="sec__head">
+        <p class="sec__num">04</p>
         <h2 class="sec__title" data-i18n="aboutTitle">За мен</h2>
         <p class="sec__meta" data-i18n="aboutMeta">от 2022</p>
       </div>
-      <p data-i18n="aboutText">Казвам се Владислав. Стрижа във Варна от 2022. Работя бавно и гледам формата от всички страни, преди да пусна машинката. Обичам чисти преходи и брада, която стои сама, без всеки ден да я оправяш. Говорим на български, руски или английски — както ти е удобно.</p>
+      <p class="lead" data-i18n="aboutLead">Работя бавно и гледам формата от всички страни, преди да пусна машинката.</p>
+      <p data-i18n="aboutText">Казвам се Владислав. Стрижа във Варна от 2022. Обичам чисти преходи и брада, която стои сама, без всеки ден да я оправяш. Говорим на български, руски или английски — както ти е удобно.</p>
+      <dl class="stats" id="stats"></dl>
     </div>
   </section>
 
@@ -291,6 +307,7 @@
        и список пуст — секция не выводится. Выдуманное сюда попасть не может. -->
   <section class="sec sec--reviews is-hidden" id="reviews" hidden>
     <div class="sec__head">
+      <p class="sec__num">05</p>
       <h2 class="sec__title" data-i18n="reviewsTitle">Отзиви</h2>
       <p class="sec__meta" id="reviewsMeta"></p>
       <p class="sec__note" data-i18n="reviewsNote">Така изглежда секцията. Долните три карти са макет — истинските отзиви идват на тяхно място.</p>
@@ -298,10 +315,16 @@
     <ul class="reviews" id="reviewsList"></ul>
   </section>
 
+  <div class="cut" aria-hidden="true"><span class="cut__dash"></span><span class="cut__done"></span><svg class="scis cut__scis" viewBox="0 0 64 32" width="44" height="22"><use href="#scis"/></svg></div>
+
   <!-- ================= КОНТАКТИ ================= -->
   <section class="sec sec--contact" id="contact">
-    <div class="sec__head">
-      <h2 class="sec__title" data-i18n="contactTitle">Как да запазиш час</h2>
+    <a class="mega" id="megaCta" href="#" target="_blank" rel="noopener">
+      <span class="mega__txt" data-i18n="megaCta">Запази час</span>
+      <span class="mega__arrow" aria-hidden="true">↗</span>
+    </a>
+    <div class="sec__head sec__head--plain">
+      <h2 class="sec__title sec__title--s" data-i18n="contactTitle">Как да запазиш час</h2>
       <p class="sec__meta" id="contactCoord">43.2048° N · 27.9175° E</p>
       <p class="sec__note" data-i18n="contactLead">Най-бързо е през формата за запис — виждаш свободните часове и избираш сам.</p>
     </div>
@@ -344,9 +367,12 @@
 </main>
 
 <footer class="ftr">
-  <p data-i18n="footerNote">Владислав Златов · барбер · Варна</p>
-  <p class="ftr__small" id="ftrColophon">Лист 01 · Варна · 43.2048° N · 27.9175° E</p>
-  <p class="ftr__small">© <span id="year">2026</span> · <span data-i18n="footerRights">Всички права запазени.</span></p>
+  <p class="ftr__word" aria-hidden="true">ZLATOV</p>
+  <div class="ftr__row">
+    <p data-i18n="footerNote">Владислав Златов · барбер · Варна</p>
+    <p class="ftr__small" id="ftrColophon">Варна · 43.2048° N · 27.9175° E</p>
+    <p class="ftr__small">© <span id="year">2026</span> · <span data-i18n="footerRights">Всички права запазени.</span></p>
+  </div>
 </footer>
 
 <!-- Постоянная кнопка записи внизу экрана -->
@@ -360,7 +386,9 @@
   </a>
 </div>
 
+<script src="vendor/anime.umd.min.js" defer></script>
 <script src="config.js" defer></script>
 <script src="script.js" defer></script>
+<script src="fx.js" defer></script>
 </body>
 </html>

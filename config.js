@@ -34,10 +34,6 @@ window.CONFIG = {
     // Instagram — только username, без @ и без ссылки
     instagram: "goldmill_",
 
-    // Сайт партнёра, чьим инструментом работает мастер (секция Kyone).
-    // kyoneclippers.com редиректит сюда — это канонический адрес.
-    partnerUrl: "https://www.kyone.com/",
-
     // TODO: телефон в международном формате, только цифры и + . Пример: "+359888123456"
     // Пока пусто — кнопки «Позвонить» и «WhatsApp» скрыты автоматически.
     phone: "",
@@ -209,16 +205,14 @@ window.CONFIG = {
      src — имя файла без размера и расширения (в папке images лежат две
      версии: -460 и -720). alt — подпись для поисковика и для незрячих. */
   works: [
-    { src: "work-fade",   w: 664, h: 830, alt: { bg: "Фейд отзад, мъжко подстригване, Варна", ru: "Фейд сзади, мужская стрижка, Варна", en: "Back fade, men's haircut, Varna" }, cap: { bg: "Фейд отзад", ru: "Фейд сзади", en: "Back fade" } },
     { src: "work-fade2",  w: 657, h: 822, alt: { bg: "Преход отблизо, машинка по тила, Варна", ru: "Переход крупным планом, машинка по затылку, Варна", en: "Close-up fade, clipper at the nape, Varna" }, cap: { bg: "Преходът отблизо", ru: "Переход крупно", en: "The fade, up close" } },
-    { src: "work-temple", w: 648, h: 810, alt: { bg: "Работа с машинка Kyone по слепоочието, Варна", ru: "Работа машинкой Kyone у виска, Варна", en: "Kyone clipper work at the temple, Varna" }, cap: { bg: "Преход при слепоочието", ru: "Переход у виска", en: "Transition at the temple" } },
+    { src: "work-fade",   w: 664, h: 830, alt: { bg: "Фейд отзад, мъжко подстригване, Варна", ru: "Фейд сзади, мужская стрижка, Варна", en: "Back fade, men's haircut, Varna" }, cap: { bg: "Фейд отзад", ru: "Фейд сзади", en: "Back fade" } },
+    { src: "work-temple", w: 720, h: 900, alt: { bg: "Работа с машинка по слепоочието, Варна", ru: "Работа машинкой у виска, Варна", en: "Clipper work at the temple, Varna" }, cap: { bg: "Преход при слепоочието", ru: "Переход у виска", en: "Transition at the temple" } },
     { src: "work-over",   w: 640, h: 800, alt: { bg: "Владислав Златов подстригва клиент, Варна", ru: "Владислав Златов стрижёт клиента, Варна", en: "Vladyslav Zlatov cutting a client, Varna" }, cap: { bg: "В работа", ru: "В работе", en: "Mid-cut" } },
     { src: "work-cut",    w: 660, h: 825, alt: { bg: "Владислав Златов зад стола в залата, Варна", ru: "Владислав Златов за креслом в зале, Варна", en: "Vladyslav Zlatov behind the chair, Varna" }, cap: { bg: "Зад стола", ru: "За креслом", en: "Behind the chair" } },
-    { src: "work-shop",   w: 670, h: 837, alt: { bg: "Готово подстригване, клиент в стола, Варна", ru: "Готовая стрижка, клиент в кресле, Варна", en: "Finished haircut, client in the chair, Varna" }, cap: { bg: "Готова работа", ru: "Готовая работа", en: "Finished" } },
-    { src: "work-stage",  w: 630, h: 787, alt: { bg: "Демонстрация на подстригване пред зала", ru: "Показательная стрижка на сцене", en: "Live haircut demonstration on stage" }, cap: { bg: "На сцената", ru: "На сцене", en: "On stage" } },
-    { src: "work-stage2", w: 600, h: 750, alt: { bg: "Резултатът след демонстрация на семинар", ru: "Результат после показательной работы на семинаре", en: "The result after a live demonstration" }, cap: { bg: "След демонстрацията", ru: "После демонстрации", en: "After the demo" } },
-    { src: "work-kyone",  w: 720, h: 900, alt: { bg: "Машинка Kyone на брега във Варна", ru: "Машинка Kyone на берегу в Варне", en: "Kyone clipper on the shore in Varna" }, cap: { bg: "Kyone, брегът на Варна", ru: "Kyone, берег Варны", en: "Kyone, Varna shore" } }
+    { src: "work-shop",   w: 670, h: 837, alt: { bg: "Готово подстригване, клиент в стола, Варна", ru: "Готовая стрижка, клиент в кресле, Варна", en: "Finished haircut, client in the chair, Varna" }, cap: { bg: "Готова работа", ru: "Готовая работа", en: "Finished" } }
   ],
+
 
   /* --- Тексты сайта на трёх языках ---------------------------------------
      Болгарский — основной. Меняйте текст прямо здесь.                       */
@@ -233,7 +227,18 @@ window.CONFIG = {
       menuOpen: "Отвори менюто", menuClose: "Затвори менюто",
 
       heroName: "Владислав<br>Златов",
-      heroLead: "Chief barber. Уча барбери. Амбасадор на Kyone.",
+      heroLead: "Чисти преходи, брада, която стои сама, и кралско бръснене. Стрижа и уча барбери.",
+      heroKick: "Chief barber · Варна", heroSince: "от 2022",
+      heroTag: "Варна, брегът",
+      heroHint: "Прокарай курсора — направи фейд",
+      heroHintTouch: "Плъзни с пръст — направи фейд",
+      legLang: "Езици",
+      tape: ["Фейд", "Брада", "Кралско бръснене", "Подстригване", "Камуфлаж", "Баща и син"],
+      svcBook: "Запази този час", svcMore: "Какво включва",
+      academyCta: "Питай за обучение",
+      megaCta: "Запази час",
+      aboutLead: "Работя бавно и гледам формата от всички страни, преди да пусна машинката.",
+      statSince: "зад стола от", statServices: "услуги", statLangs: "езика", statFrom: "цени от, €",
       heroFrom: "от",
       legServices: "Услуги",
       legServicesVal: "Подстригване · брада · кралско бръснене",
@@ -251,7 +256,7 @@ window.CONFIG = {
       min: "мин", hour: "ч",
 
       workTitle: "Работи",
-      workNote: "Кадри от стола и от сцената. Без чужди снимки.",
+      workNote: "Кадри от стола. Без чужди снимки.",
       workMeta: "Варна",
       navReviews: "Отзиви",
       reviewsTitle: "Отзиви",
@@ -262,21 +267,15 @@ window.CONFIG = {
       reviewsDemoText2: "Кратък отзив също работи. Понякога един ред казва повече от цял абзац.",
       reviewsDemoText3: "По-дълъг отзив се събира спокойно: клиентът може да разкаже за консултацията, за самото подстригване и за това дали формата се е запазила след седмица.",
       aboutMeta: "от 2022",
-      colophon: "Лист 01 · Варна",
+      colophon: "Варна",
 
       academyTitle: "Уча барбери",
       academyLead: "Освен зад стола стоя и на сцената.",
       academyText: "Водя семинари и академии за барбери — показвам техники, работя на живо пред зала и помагам на начинаещи да излязат от нивото, на което са заседнали.",
       academyTag: "Семинари и академии",
-      navKyone: "Kyone",
-      kyoneTitle: "Амбасадор на Kyone",
-      kyoneMeta: "Kyone Clippers",
-      kyoneLead: "Лице съм на Kyone Clippers.",
-      kyoneText: "С техния инструмент работя всеки ден — и зад стола, и на сцената, когато показвам техники на семинарите.",
-      kyoneGo: "kyone.com",
 
       aboutTitle: "За мен",
-      aboutText: "Казвам се Владислав. Стрижа във Варна от 2022. Работя бавно и гледам формата от всички страни, преди да пусна машинката. Обичам чисти преходи и брада, която стои сама, без всеки ден да я оправяш. Говорим на български, руски или английски — както ти е удобно.",
+      aboutText: "Казвам се Владислав. Стрижа във Варна от 2022. Обичам чисти преходи и брада, която стои сама, без всеки ден да я оправяш. Говорим на български, руски или английски — както ти е удобно.",
 
       contactTitle: "Как да запазиш час",
       contactLead: "Най-бързо е през формата за запис — виждаш свободните часове и избираш сам.",
@@ -306,7 +305,18 @@ window.CONFIG = {
       menuOpen: "Открыть меню", menuClose: "Закрыть меню",
 
       heroName: "Владислав<br>Златов",
-      heroLead: "Chief barber. Учу барберов. Амбассадор Kyone.",
+      heroLead: "Чистые переходы, борода, которая держит форму, и королевское бритьё. Стригу и учу барберов.",
+      heroKick: "Chief barber · Варна", heroSince: "с 2022",
+      heroTag: "Варна, берег",
+      heroHint: "Проведи курсором — сделай фейд",
+      heroHintTouch: "Проведи пальцем — сделай фейд",
+      legLang: "Языки",
+      tape: ["Фейд", "Борода", "Королевское бритьё", "Стрижка", "Камуфляж", "Отец и сын"],
+      svcBook: "Записаться на это", svcMore: "Что входит",
+      academyCta: "Спросить про обучение",
+      megaCta: "Записаться",
+      aboutLead: "Работаю не спеша и смотрю форму со всех сторон, прежде чем включить машинку.",
+      statSince: "за креслом с", statServices: "услуг", statLangs: "языка", statFrom: "цены от, €",
       heroFrom: "от",
       legServices: "Услуги",
       legServicesVal: "Стрижка · борода · королевское бритьё",
@@ -324,7 +334,7 @@ window.CONFIG = {
       min: "мин", hour: "ч",
 
       workTitle: "Работы",
-      workNote: "Кадры из кресла и со сцены. Чужих фото нет.",
+      workNote: "Кадры из кресла. Чужих фото нет.",
       workMeta: "Варна",
       navReviews: "Отзывы",
       reviewsTitle: "Отзывы",
@@ -335,21 +345,15 @@ window.CONFIG = {
       reviewsDemoText2: "Короткий отзыв тоже работает. Иногда одна строка говорит больше абзаца.",
       reviewsDemoText3: "Длинный отзыв помещается спокойно: клиент может рассказать про консультацию, про саму стрижку и про то, держится ли форма через неделю.",
       aboutMeta: "с 2022",
-      colophon: "Лист 01 · Варна",
+      colophon: "Варна",
 
       academyTitle: "Учу барберов",
       academyLead: "Кроме кресла у меня есть сцена.",
       academyText: "Веду семинары и академии для барберов — показываю техники, работаю вживую перед залом и помогаю новичкам сойти с уровня, на котором они застряли.",
       academyTag: "Семинары и академии",
-      navKyone: "Kyone",
-      kyoneTitle: "Амбассадор Kyone",
-      kyoneMeta: "Kyone Clippers",
-      kyoneLead: "Я лицо Kyone Clippers.",
-      kyoneText: "Их инструментом работаю каждый день — и в кресле, и на сцене, когда показываю техники на семинарах.",
-      kyoneGo: "kyone.com",
 
       aboutTitle: "Обо мне",
-      aboutText: "Меня зовут Владислав. Стригу в Варне с 2022. Работаю не спеша и смотрю форму со всех сторон, прежде чем включить машинку. Люблю чистые переходы и бороду, которая держится сама, без ежедневной возни. Говорим по-болгарски, по-русски или по-английски — как удобнее.",
+      aboutText: "Меня зовут Владислав. Стригу в Варне с 2022. Люблю чистые переходы и бороду, которая держится сама, без ежедневной возни. Говорим по-болгарски, по-русски или по-английски — как удобнее.",
 
       contactTitle: "Как записаться",
       contactLead: "Быстрее всего через форму записи — там видны свободные окна, выбираете сами.",
@@ -379,7 +383,18 @@ window.CONFIG = {
       menuOpen: "Open menu", menuClose: "Close menu",
 
       heroName: "Vladyslav<br>Zlatov",
-      heroLead: "Chief barber. I teach barbers. Kyone ambassador.",
+      heroLead: "Clean fades, a beard that holds its shape, and a royal shave. I cut hair and teach barbers.",
+      heroKick: "Chief barber · Varna", heroSince: "since 2022",
+      heroTag: "Varna, the shore",
+      heroHint: "Drag the cursor — cut a fade",
+      heroHintTouch: "Swipe a finger — cut a fade",
+      legLang: "Languages",
+      tape: ["Fade", "Beard", "Royal shave", "Haircut", "Camouflage", "Father & son"],
+      svcBook: "Book this", svcMore: "What's included",
+      academyCta: "Ask about training",
+      megaCta: "Book a slot",
+      aboutLead: "I work slowly and check the shape from every side before the clipper goes on.",
+      statSince: "behind the chair since", statServices: "services", statLangs: "languages", statFrom: "prices from, €",
       heroFrom: "from",
       legServices: "Services",
       legServicesVal: "Haircuts · beard · royal shave",
@@ -397,7 +412,7 @@ window.CONFIG = {
       min: "min", hour: "h",
 
       workTitle: "Work",
-      workNote: "Shots from the chair and from the stage. No stock photos.",
+      workNote: "Shots from the chair. No stock photos.",
       workMeta: "Varna",
       navReviews: "Reviews",
       reviewsTitle: "Reviews",
@@ -408,21 +423,15 @@ window.CONFIG = {
       reviewsDemoText2: "A short review works too. Sometimes one line says more than a paragraph.",
       reviewsDemoText3: "A longer review fits comfortably: the client can talk about the consultation, the cut itself, and whether the shape held up a week later.",
       aboutMeta: "since 2022",
-      colophon: "Sheet 01 · Varna",
+      colophon: "Varna",
 
       academyTitle: "I teach barbers",
       academyLead: "Besides the chair, there's the stage.",
       academyText: "I run seminars and academies for barbers — I show techniques, work live in front of a room, and help beginners get past the level they're stuck on.",
       academyTag: "Seminars & academies",
-      navKyone: "Kyone",
-      kyoneTitle: "Kyone ambassador",
-      kyoneMeta: "Kyone Clippers",
-      kyoneLead: "I'm the face of Kyone Clippers.",
-      kyoneText: "I work with their tools every day — behind the chair and on stage when I demonstrate techniques at seminars.",
-      kyoneGo: "kyone.com",
 
       aboutTitle: "About me",
-      aboutText: "I'm Vladyslav. I've been cutting in Varna since 2022. I work slowly and check the shape from every side before the clipper goes on. I like clean fades and a beard that holds by itself, without daily fixing. We can speak Bulgarian, Russian or English — whichever suits you.",
+      aboutText: "I'm Vladyslav. I've been cutting in Varna since 2022. I like clean fades and a beard that holds by itself, without daily fixing. We can speak Bulgarian, Russian or English — whichever suits you.",
 
       contactTitle: "How to book",
       contactLead: "The booking form is fastest — you see the open slots and pick one yourself.",
