@@ -77,65 +77,88 @@
     return e;
   }
 
-  /* Строка прайса — аккордеон: название, время и цена видны всегда,
-     описание и ссылка на запись раскрываются по клику. */
-  var openSvc = 0;
+  /* Прайс: три колонки (коса / брада / комплекси). Строка — короткое название,
+     время и цена. Нажатие раскрывает описание и ссылку на запись.
+     По умолчанию всё свёрнуто, чтобы весь список помещался на один экран. */
+  var openSvc = -1;
+  var CATS = [['hair', 'catHair'], ['beard', 'catBeard'], ['pack', 'catPack']];
+
   function renderServices() {
     var box = document.getElementById('svcs');
     if (!box) return;
     box.innerHTML = '';
     var t = C.i18n[lang];
+    var n = 0;
 
-    C.services.forEach(function (s, i) {
-      var li = el('li', 'svc' + (i === openSvc ? ' is-open' : ''));
-      var id = 'svc-body-' + i;
+    CATS.forEach(function (cat) {
+      var items = C.services.filter(function (s) { return (s.cat || 'hair') === cat[0]; });
+      if (!items.length) return;
 
-      var head = el('button', 'svc__head');
-      head.type = 'button';
-      head.setAttribute('aria-expanded', i === openSvc ? 'true' : 'false');
-      head.setAttribute('aria-controls', id);
+      var col = el('div', 'price__col');
+      var h = el('h3', 'price__cat');
+      h.appendChild(el('span', null, t[cat[1]]));
+      h.appendChild(el('i', null, (items.length < 10 ? '0' : '') + items.length));
+      col.appendChild(h);
+      var ul = el('ul', 'price__list');
 
-      head.appendChild(el('span', 'svc__idx', (i < 9 ? '0' : '') + (i + 1)));
-      head.appendChild(el('h3', 'svc__name', s.name[lang] || s.name.bg));
+      items.forEach(function (s) {
+        var i = C.services.indexOf(s);
+        var li = el('li', 'svc' + (i === openSvc ? ' is-open' : ''));
+        li.style.setProperty('--i', n++);
+        var id = 'svc-body-' + i;
+        var full = s.name[lang] || s.name.bg;
+        var short = (s.short && (s.short[lang] || s.short.bg)) || full;
 
-      var price = el('span', 'svc__price');
-      var num = el('span', 'svc__eur', String(s.price));
-      num.setAttribute('data-count', s.price);
-      price.appendChild(num);
-      price.appendChild(document.createTextNode(' €'));
-      if (s.priceBgn) price.appendChild(el('small', null, s.priceBgn.toFixed(2) + ' лв'));
-      head.appendChild(price);
+        var head = el('button', 'svc__head');
+        head.type = 'button';
+        head.setAttribute('aria-expanded', i === openSvc ? 'true' : 'false');
+        head.setAttribute('aria-controls', id);
+        head.setAttribute('aria-label', full + ', ' + fmtDuration(s.mins) + ', ' + s.price + ' €');
 
-      var time = el('span', 'svc__time');
-      time.appendChild(el('span', 'svc__plus'));
-      time.appendChild(document.createTextNode(fmtDuration(s.mins)));
-      head.appendChild(time);
-      li.appendChild(head);
+        var name = el('span', 'svc__name');
+        name.appendChild(el('span', 'svc__nm', short));
+        if (s.top) name.appendChild(el('em', 'svc__top', t.svcTop));
+        head.appendChild(name);
+        head.appendChild(el('span', 'svc__dots'));
+        head.appendChild(el('span', 'svc__time', fmtDuration(s.mins)));
+        var price = el('span', 'svc__price');
+        var num = el('b', null, String(s.price));
+        num.setAttribute('data-count', s.price);
+        price.appendChild(num);
+        price.appendChild(document.createTextNode(' €'));
+        head.appendChild(price);
+        li.appendChild(head);
 
-      var body = el('div', 'svc__body');
-      body.id = id;
-      var inner = el('div', 'svc__inner');
-      var d = s.desc && (s.desc[lang] || s.desc.bg);
-      if (d) inner.appendChild(el('p', 'svc__desc', d));
-      if (C.contacts.booking) {
-        var a = el('a', 'svc__book', t.svcBook);
-        a.href = C.contacts.booking; a.target = '_blank'; a.rel = 'noopener';
-        inner.appendChild(a);
-      }
-      body.appendChild(inner);
-      li.appendChild(body);
+        var body = el('div', 'svc__body');
+        body.id = id;
+        var inner = el('div', 'svc__inner');
+        var meta = el('p', 'svc__full', full);
+        if (s.priceBgn) meta.appendChild(el('span', null, s.priceBgn.toFixed(2) + ' лв'));
+        inner.appendChild(meta);
+        var d = s.desc && (s.desc[lang] || s.desc.bg);
+        if (d) inner.appendChild(el('p', 'svc__desc', d));
+        if (C.contacts.booking) {
+          var a = el('a', 'svc__book', t.svcBook);
+          a.href = C.contacts.booking; a.target = '_blank'; a.rel = 'noopener';
+          inner.appendChild(a);
+        }
+        body.appendChild(inner);
+        li.appendChild(body);
 
-      head.addEventListener('click', function () {
-        var was = li.classList.contains('is-open');
-        box.querySelectorAll('.svc.is-open').forEach(function (o) {
-          o.classList.remove('is-open');
-          o.querySelector('.svc__head').setAttribute('aria-expanded', 'false');
+        head.addEventListener('click', function () {
+          var was = li.classList.contains('is-open');
+          box.querySelectorAll('.svc.is-open').forEach(function (o) {
+            o.classList.remove('is-open');
+            o.querySelector('.svc__head').setAttribute('aria-expanded', 'false');
+          });
+          if (!was) { li.classList.add('is-open'); head.setAttribute('aria-expanded', 'true'); openSvc = i; }
+          else openSvc = -1;
         });
-        if (!was) { li.classList.add('is-open'); head.setAttribute('aria-expanded', 'true'); openSvc = i; }
-        else openSvc = -1;
-      });
 
-      box.appendChild(li);
+        ul.appendChild(li);
+      });
+      col.appendChild(ul);
+      box.appendChild(col);
     });
 
     /* Диапазон цен в шапке секции считается сам — не разъедется с прайсом */
@@ -145,36 +168,126 @@
       var lo = Math.min.apply(null, ps), hi = Math.max.apply(null, ps);
       range.textContent = (lo === hi ? lo : lo + ' — ' + hi) + ' €';
     }
+    var from = document.getElementById('heroFromVal');
+    if (from && C.services.length) from.textContent = Math.min.apply(null, C.services.map(function (s) { return s.price; })) + ' €';
   }
 
-  /* ---------- 4. Работы --------------------------------------------------- */
+  /* ---------- 4. Работы ---------------------------------------------------
+     Плитка: 2 крупных кадра (big: true) и обычные. Нажатие открывает фото крупно. */
   function renderWorks() {
     var box = document.getElementById('works');
     if (!box) return;
     box.innerHTML = '';
+    var t = C.i18n[lang];
     C.works.forEach(function (w, i) {
-      var fig = document.createElement('figure');
+      var fig = el('figure', 'work' + (w.big ? ' work--big' : ''));
+      fig.style.setProperty('--i', i);
+      var btn = el('button', 'work__btn');
+      btn.type = 'button';
+      var cap = (w.cap && (w.cap[lang] || w.cap.bg)) || '';
+      btn.setAttribute('aria-label', t.workOpen + (cap ? ': ' + cap : ''));
+      btn.setAttribute('data-idx', i);
+
       var img = document.createElement('img');
       img.src = 'images/' + w.src + '-460.webp';
-      img.srcset = 'images/' + w.src + '-460.webp 460w, images/' + w.src + '-720.webp 720w';
-      img.sizes = '(min-width:1280px) 400px, (min-width:640px) 31vw, 46vw';
+      img.srcset = 'images/' + w.src + '-460.webp 460w, images/' + w.src + '-720.webp 720w' +
+        (w.big ? ', images/' + w.src + '-1080.webp 1080w' : '');
+      img.sizes = w.big ? '(min-width:900px) 620px, 92vw' : '(min-width:900px) 300px, 46vw';
       img.width = w.w; img.height = w.h;
       img.loading = 'lazy';
       img.decoding = 'async';
       img.alt = (w.alt && (w.alt[lang] || w.alt.bg)) || '';
       var frame = el('div', 'work__frame');
       frame.appendChild(img);
-      fig.appendChild(frame);
+      btn.appendChild(frame);
+      btn.appendChild(el('span', 'work__blade'));
+      btn.appendChild(el('span', 'work__corners'));
+      fig.appendChild(btn);
 
-      var cap = w.cap && (w.cap[lang] || w.cap.bg);
-      if (cap) {
-        var fc = el('figcaption');
-        fc.appendChild(el('b', null, 'N°' + (i < 9 ? '0' : '') + (i + 1)));
-        fc.appendChild(el('span', null, cap));
-        fig.appendChild(fc);
-      }
-
+      var fc = el('figcaption', 'work__cap');
+      fc.appendChild(el('b', null, 'N°' + (i < 9 ? '0' : '') + (i + 1)));
+      if (cap) fc.appendChild(el('span', null, cap));
+      fig.appendChild(fc);
       box.appendChild(fig);
+    });
+  }
+
+  /* Просмотр фото крупно: стрелки, Esc, свайп. Создаётся один раз. */
+  var lb = null, lbIdx = 0, lbLast = null;
+  function lbShow(i) {
+    var n = C.works.length;
+    lbIdx = (i + n) % n;
+    var w = C.works[lbIdx];
+    var img = lb.querySelector('img');
+    img.src = 'images/' + w.src + (w.big ? '-1080' : '-720') + '.webp';
+    img.alt = (w.alt && (w.alt[lang] || w.alt.bg)) || '';
+    var cap = (w.cap && (w.cap[lang] || w.cap.bg)) || '';
+    lb.querySelector('.lb__cap').textContent = 'N°' + (lbIdx < 9 ? '0' : '') + (lbIdx + 1) + (cap ? ' — ' + cap : '');
+    lb.querySelector('.lb__count').textContent = (lbIdx + 1) + ' / ' + n;
+    img.classList.remove('is-swap');
+    void img.offsetWidth;
+    img.classList.add('is-swap');
+  }
+  function lbClose() {
+    if (!lb || !lb.classList.contains('is-open')) return;
+    lb.classList.remove('is-open');
+    document.body.style.overflow = '';
+    if (lbLast && lbLast.focus) lbLast.focus();
+  }
+  function lbOpen(i, from) {
+    var t = C.i18n[lang];
+    if (!lb) {
+      lb = el('div', 'lb');
+      lb.setAttribute('role', 'dialog');
+      lb.setAttribute('aria-modal', 'true');
+      lb.innerHTML =
+        '<button type="button" class="lb__x" data-act="close"></button>' +
+        '<button type="button" class="lb__nav lb__nav--p" data-act="prev"></button>' +
+        '<figure class="lb__fig"><img alt="" decoding="async"><figcaption><span class="lb__cap"></span><span class="lb__count"></span></figcaption></figure>' +
+        '<button type="button" class="lb__nav lb__nav--n" data-act="next"></button>';
+      document.body.appendChild(lb);
+      lb.addEventListener('click', function (e) {
+        var b = e.target.closest('[data-act]');
+        if (b) {
+          var act = b.getAttribute('data-act');
+          if (act === 'close') lbClose(); else lbShow(lbIdx + (act === 'next' ? 1 : -1));
+        } else if (!e.target.closest('.lb__fig')) lbClose();
+      });
+      document.addEventListener('keydown', function (e) {
+        if (!lb.classList.contains('is-open')) return;
+        if (e.key === 'Escape') lbClose();
+        else if (e.key === 'ArrowRight') lbShow(lbIdx + 1);
+        else if (e.key === 'ArrowLeft') lbShow(lbIdx - 1);
+        else if (e.key === 'Tab') {
+          var f = Array.prototype.slice.call(lb.querySelectorAll('button'));
+          var k = f.indexOf(document.activeElement);
+          e.preventDefault();
+          f[(k + (e.shiftKey ? -1 : 1) + f.length) % f.length].focus();
+        }
+      });
+      var sx = null;
+      lb.addEventListener('touchstart', function (e) { sx = e.touches[0].clientX; }, { passive: true });
+      lb.addEventListener('touchend', function (e) {
+        if (sx == null) return;
+        var dx = e.changedTouches[0].clientX - sx; sx = null;
+        if (Math.abs(dx) > 50) lbShow(lbIdx + (dx < 0 ? 1 : -1));
+      }, { passive: true });
+    }
+    lb.querySelector('.lb__x').setAttribute('aria-label', t.lbClose);
+    lb.querySelector('.lb__nav--p').setAttribute('aria-label', t.lbPrev);
+    lb.querySelector('.lb__nav--n').setAttribute('aria-label', t.lbNext);
+    lbLast = from || document.activeElement;
+    lbShow(i);
+    lb.classList.add('is-open');
+    document.body.style.overflow = 'hidden';
+    lb.querySelector('.lb__x').focus();
+  }
+  function initLightbox() {
+    var box = document.getElementById('works');
+    if (!box) return;
+    box.addEventListener('click', function (e) {
+      var b = e.target.closest('.work__btn');
+      if (b) lbOpen(parseInt(b.getAttribute('data-idx'), 10) || 0, b);
     });
   }
 
@@ -186,20 +299,21 @@
     var items = C.events || [];
     sec.classList.toggle('is-hidden', !items.length);
     box.innerHTML = '';
-    items.forEach(function (w) {
+    var tilt = [-4, 2.5, -2, 3.5, -3, 2];
+    items.forEach(function (w, i) {
       var li = el('li', 'ev');
+      li.style.setProperty('--r', tilt[i % tilt.length] + 'deg');
+      li.style.setProperty('--i', i);
       var fig = document.createElement('figure');
       var img = document.createElement('img');
       img.src = 'images/' + w.src + '-360.webp';
       img.srcset = 'images/' + w.src + '-360.webp 360w, images/' + w.src + '-640.webp 640w';
-      img.sizes = '(min-width:900px) 22vw, 46vw';
+      img.sizes = '(min-width:900px) 22vw, 60vw';
       img.width = 640; img.height = 800;
       img.loading = 'lazy';
       img.decoding = 'async';
       img.alt = (w.alt && (w.alt[lang] || w.alt.bg)) || '';
-      var frame = el('div', 'work__frame');
-      frame.appendChild(img);
-      fig.appendChild(frame);
+      fig.appendChild(img);
       var cap = w.cap && (w.cap[lang] || w.cap.bg);
       if (cap) fig.appendChild(el('figcaption', null, cap));
       li.appendChild(fig);
@@ -207,62 +321,91 @@
     });
   }
 
+  function renderFacts() {
+    var box = document.getElementById('academyFacts');
+    if (!box) return;
+    box.innerHTML = '';
+    (C.i18n[lang].academyFacts || []).forEach(function (f, i) {
+      var li = el('li', 'stage__fact');
+      li.appendChild(el('b', null, '0' + (i + 1)));
+      li.appendChild(el('span', null, f));
+      box.appendChild(li);
+    });
+  }
+
   /* ---------- 4b. Отзывы ---------------------------------------------------
-     Секция появляется только если есть настоящие отзывы, либо если
-     явно включён режим примера. В режиме примера каждая карточка несёт
-     плашку «Пример», а над списком стоит предупреждение — опубликовать
-     это как настоящие отзывы можно только намеренно. */
+     Только настоящие отзывы из config.js. Текст выводится как есть,
+     на языке клиента. Пустой список — секция не показывается.
+     Карточки разные: длинный отзыв — светлый лист, короткий — золотая записка,
+     остальные чередуют тёмную карточку и «набросок» пунктиром. */
+  var STAR = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.6l2.9 6.1 6.6.9-4.8 4.6 1.2 6.6L12 17.6l-5.9 3.2 1.2-6.6L2.5 9.6l6.6-.9z"/></svg>';
+  function stars(n) {
+    var w = el('span', 'stars');
+    w.setAttribute('role', 'img');
+    w.setAttribute('aria-label', n + ' / 5');
+    var h = '';
+    for (var i = 0; i < 5; i++) h += '<i class="' + (i < n ? 'is-on' : '') + '" style="--s:' + i + '">' + STAR + '</i>';
+    w.innerHTML = h;
+    return w;
+  }
+  function fmtDate(iso) {
+    if (!iso) return '';
+    try {
+      return new Date(iso + 'T12:00:00').toLocaleDateString(lang, { day: 'numeric', month: 'long', year: 'numeric' });
+    } catch (e) { return iso; }
+  }
+
   function renderReviews() {
     var sec = document.getElementById('reviews');
     var list = document.getElementById('reviewsList');
     if (!sec || !list) return;
 
     var t = C.i18n[lang];
-    var R = C.reviews || { demo: false, items: [] };
-    var items = R.items || [];
-    var isDemo = !items.length && R.demo === true;
-    var show = items.length > 0 || isDemo;
+    var R = C.reviews || { items: [] };
+    var items = (R.items || []).filter(function (r) { return r && r.text; });
+    var show = items.length > 0;
 
     sec.classList.toggle('is-hidden', !show);
     if (show) sec.removeAttribute('hidden'); else sec.setAttribute('hidden', '');
-
     var navLink = document.getElementById('navReviews');
     if (navLink) navLink.classList.toggle('is-hidden', !show);
 
     var meta = document.getElementById('reviewsMeta');
-    if (meta) meta.textContent = isDemo ? t.reviewsDemoBadge : (items.length ? String(items.length) : '');
+    if (meta) meta.textContent = R.source || '';
 
     list.innerHTML = '';
+    var score = document.getElementById('reviewsScore');
+    if (score) score.innerHTML = '';
     if (!show) return;
 
-    /* Разная длина текстов — чтобы секция показывала реальный ритм колонок,
-       а не три одинаковых блока */
-    var demoSrc = ['Google', 'Instagram', 'Google'];
-    var data = isDemo
-      ? [1, 2, 3].map(function (n, i) {
-          return {
-            name: t.reviewsDemoName,
-            source: demoSrc[i],
-            text: t['reviewsDemoText' + n],
-            demo: true
-          };
-        })
-      : items.map(function (r) {
-          return {
-            name: r.name || '',
-            source: r.source || '',
-            text: (r.text && (r.text[lang] || r.text.bg)) || '',
-            demo: false
-          };
-        });
+    var sum = 0;
+    items.forEach(function (r) { sum += (r.stars || 5); });
+    var avg = sum / items.length;
+    if (score) {
+      var big = el('b', 'score__num', avg.toFixed(1).replace('.', lang === 'en' ? '.' : ','));
+      score.appendChild(big);
+      var side = el('div', 'score__side');
+      side.appendChild(stars(Math.round(avg)));
+      side.appendChild(el('span', 'score__lbl', t.reviewsAvg));
+      side.appendChild(el('span', 'score__cnt', items.length + ' ' + t.reviewsFrom));
+      score.appendChild(side);
+    }
 
-    data.forEach(function (r) {
-      var li = el('li', 'review' + (r.demo ? ' review--demo' : ''));
-      if (r.demo) li.appendChild(el('span', 'review__badge', t.reviewsDemoBadge));
-      li.appendChild(el('p', 'review__text', r.text));
-      var who = el('p', 'review__who');
-      who.appendChild(el('span', 'review__name', r.name));
-      if (r.source) who.appendChild(el('span', 'review__src', r.source));
+    var tilt = [-2.2, 1.6, -1.2, 2.4, -1.8, 1.1, -2.6, 1.9, -0.9];
+    var alt = 0;
+    items.forEach(function (r, i) {
+      var len = r.text.length;
+      var kind = len > 130 ? 'paper' : len < 24 ? 'note' : (alt++ % 2 ? 'sketch' : 'ink');
+      var li = el('li', 'rvw rvw--' + kind);
+      li.style.setProperty('--r', tilt[i % tilt.length] + 'deg');
+      li.appendChild(el('span', 'rvw__tape'));
+      li.appendChild(stars(r.stars || 5));
+      var q = el('blockquote', 'rvw__text', r.text);
+      li.appendChild(q);
+      var who = el('p', 'rvw__who');
+      who.appendChild(el('b', null, r.name || ''));
+      var d = fmtDate(r.date);
+      if (d) who.appendChild(el('span', null, d));
       li.appendChild(who);
       list.appendChild(li);
     });
@@ -393,7 +536,7 @@
     if (!box) return;
     var ps = C.services.map(function (s) { return s.price; });
     var data = [
-      [C.master.since, t.statSince],
+      [C.master.years || (new Date().getFullYear() - C.master.since), t.statYears],
       [C.services.length, t.statServices],
       [LANGS.length, t.statLangs],
       [Math.min.apply(null, ps), t.statFrom]
@@ -416,6 +559,7 @@
     renderServices();
     renderWorks();
     renderEvents();
+    renderFacts();
     renderReviews();
     applyLinks();
     /* fx.js слушает это событие и заново подключает анимации к новым узлам */
@@ -508,5 +652,6 @@
   setLang(pickLang());
   initLangButtons();
   initMenu();
+  initLightbox();
   initHeaderShadow();
 })();

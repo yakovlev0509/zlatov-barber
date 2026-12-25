@@ -56,24 +56,25 @@
   function tagReveal() {
     var groups = [
       ['.sec__title', 'rv-title'],
-      ['.work__frame', 'rv-img'],
       ['.sec__num, .sec__meta, .sec__note, .lead, .about__text > p, .stage__text > p, .stage__text > .btn, ' +
-       '.svc, .review, .fact, .contact__actions, .mapcard, .stat, .mega, .about__fig, .stage__fig, .ftr__row', 'rv']
+       '.price__cat, .svc, .fact, .contact__actions, .mapcard, .stat, .mega, .about__fig, .ftr__row, .swipe-hint', 'rv'],
+      /* rv-card — только метка «в кадре»: у каждого блока своя анимация в styles.css */
+      ['.work, .rvw, .ev, .score, .stage__fig, .stage__fact', 'rv-card']
     ];
     groups.forEach(function (g) {
       $$(g[0]).forEach(function (el) {
-        if (el.classList.contains('rv') || el.classList.contains('rv-title') || el.classList.contains('rv-img')) return;
+        if (el.classList.contains('rv') || el.classList.contains('rv-title') || el.classList.contains('rv-card')) return;
         if (el.closest('.hero')) return;
         el.classList.add(g[1]);
         /* соседи появляются по очереди */
         var sibs = el.parentElement ? $$(':scope > .' + g[1], el.parentElement) : [];
         var i = Math.max(0, sibs.indexOf(el));
-        if (g[1] === 'rv-img') i = $$('.work__frame').indexOf(el) % 3;
+        if (el.classList.contains('work')) i = i % 4;
         el.style.setProperty('--d', Math.min(i, 6) * 0.07 + 's');
         if (booted || REDUCED || !io) { el.classList.add('is-in'); return; }
         /* clip-path на самом элементе обнуляет его пересечение с экраном,
            поэтому для таких элементов следим за родителем */
-        var trig = g[1] === 'rv' ? el : el.parentElement;
+        var trig = g[1] === 'rv-title' ? el.parentElement : el;
         (trig._rv = trig._rv || []).push(el);
         io.observe(trig);
       });
@@ -508,6 +509,54 @@
     }
   }
 
+  /* ---------- 8a. Работы и сцена: наклон плитки и параллакс ---------------------
+     Наклон — только с мышью. Параллакс: фото внутри плитки едет медленнее
+     страницы, контурная надпись на сцене уезжает вбок. */
+  function initWorks() {
+    if (REDUCED) return;
+    var box = $('#works');
+    if (box && FINE) {
+      box.addEventListener('pointermove', function (e) {
+        var w = e.target.closest && e.target.closest('.work');
+        if (!w) return;
+        var r = w.getBoundingClientRect();
+        var k = w.classList.contains('work--big') ? 4 : 8;
+        w.style.setProperty('--ry', (((e.clientX - r.left) / r.width - .5) * k).toFixed(2) + 'deg');
+        w.style.setProperty('--rx', (((e.clientY - r.top) / r.height - .5) * -k).toFixed(2) + 'deg');
+        w.classList.add('is-tilt');
+      }, { passive: true });
+      box.addEventListener('pointerout', function (e) {
+        var w = e.target.closest && e.target.closest('.work');
+        if (!w || (e.relatedTarget && w.contains(e.relatedTarget))) return;
+        w.classList.remove('is-tilt');
+        w.style.setProperty('--rx', '0deg'); w.style.setProperty('--ry', '0deg');
+      }, { passive: true });
+    }
+
+    var st = $('.stage'), tick = false;
+    function update() {
+      tick = false;
+      var vh = window.innerHeight;
+      $$('.work').forEach(function (w) {
+        var r = w.getBoundingClientRect();
+        if (r.bottom < -60 || r.top > vh + 60) return;
+        var p = clamp(((r.top + r.height / 2) - vh / 2) / vh, -1, 1);
+        w.style.setProperty('--py', (p * -5.5).toFixed(2) + '%');
+      });
+      if (st) {
+        var s = st.getBoundingClientRect();
+        if (s.bottom > 0 && s.top < vh) {
+          st.style.setProperty('--gx', (-clamp((vh - s.top) / (vh + s.height), 0, 1) * 42).toFixed(2) + '%');
+        }
+      }
+    }
+    window.addEventListener('scroll', function () {
+      if (!tick) { tick = true; requestAnimationFrame(update); }
+    }, { passive: true });
+    update();
+    document.addEventListener('zl:render', function () { setTimeout(update, 30); });
+  }
+
   /* ---------- 9. Магнитная главная кнопка ------------------------------------ */
   function initMagnet() {
     if (!FINE || REDUCED) return;
@@ -527,6 +576,7 @@
   initReveal();
   initScroll();
   initStage();
+  initWorks();
   initMagnet();
 
   /* Интро создаётся до снятия «шторки», чтобы контент не мигнул */

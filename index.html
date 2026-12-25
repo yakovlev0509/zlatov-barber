@@ -26,7 +26,7 @@
 <meta property="og:locale:alternate" content="en_GB">
 <meta property="og:url" content="https://yakovlev0509.github.io/zlatov-barber/">
 <meta property="og:title" content="Владислав Златов — барбер във Варна">
-<meta property="og:description" content="Мъжко подстригване, брада, кралско бръснене. Цени от 25 €. Запази час онлайн.">
+<meta property="og:description" content="Zeus Barbershop, Варна. Мъжко подстригване, брада, кралско бръснене, комплекси. Цени от 25 €. Запази час онлайн.">
 <meta property="og:image" content="https://yakovlev0509.github.io/zlatov-barber/images/og.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -55,12 +55,11 @@
   "@id": "https://yakovlev0509.github.io/zlatov-barber/#barber",
   "name": "Vladyslav Zlatov — Barber",
   "alternateName": "Владислав Златов",
-  "description": "Chief barber във Варна от 2022. Мъжко подстригване, оформяне на брада, кралско бръснене. Обучения за барбери.",
+  "description": "Chief barber в Zeus Barbershop, Варна. 7 години в професията. Мъжко подстригване, оформяне на брада, кралско бръснене, комплекси. Обучения в Zeus Beauty Academy.",
   "url": "https://yakovlev0509.github.io/zlatov-barber/",
   "image": "https://yakovlev0509.github.io/zlatov-barber/images/og.jpg",
-  "priceRange": "€25–€45",
+  "priceRange": "€25–€65",
   "currenciesAccepted": "EUR, BGN",
-  "foundingDate": "2022",
   "address": {
     "@type": "PostalAddress",
     "streetAddress": "ул. Хан Омуртаг 22",
@@ -79,16 +78,22 @@
       { "@type": "Offer", "price": "30", "priceCurrency": "EUR", "itemOffered": { "@type": "Service", "name": "Мъжко подстригване" } },
       { "@type": "Offer", "price": "35", "priceCurrency": "EUR", "itemOffered": { "@type": "Service", "name": "Мъжко подстригване за дълга коса" } },
       { "@type": "Offer", "price": "45", "priceCurrency": "EUR", "itemOffered": { "@type": "Service", "name": "Подстригване и камуфлиране на коса" } },
+      { "@type": "Offer", "price": "45", "priceCurrency": "EUR", "itemOffered": { "@type": "Service", "name": "Мъжко подстригване с дизайн" } },
+      { "@type": "Offer", "price": "25", "priceCurrency": "EUR", "itemOffered": { "@type": "Service", "name": "Кралско бръснене" } },
       { "@type": "Offer", "price": "25", "priceCurrency": "EUR", "itemOffered": { "@type": "Service", "name": "Кралско оформяне на брада" } },
       { "@type": "Offer", "price": "35", "priceCurrency": "EUR", "itemOffered": { "@type": "Service", "name": "Оформяне и камуфлиране на брада" } },
-      { "@type": "Offer", "price": "25", "priceCurrency": "EUR", "itemOffered": { "@type": "Service", "name": "Кралско бръснене" } }
+      { "@type": "Offer", "price": "40", "priceCurrency": "EUR", "itemOffered": { "@type": "Service", "name": "Експрес: коса и брада" } },
+      { "@type": "Offer", "price": "40", "priceCurrency": "EUR", "itemOffered": { "@type": "Service", "name": "Оформяне на брада и бръснене на глава" } },
+      { "@type": "Offer", "price": "50", "priceCurrency": "EUR", "itemOffered": { "@type": "Service", "name": "Кралски комплекс: подстригване и брада" } },
+      { "@type": "Offer", "price": "60", "priceCurrency": "EUR", "itemOffered": { "@type": "Service", "name": "Комплекс: подстригване, камуфлиране и оформяне на брада" } },
+      { "@type": "Offer", "price": "65", "priceCurrency": "EUR", "itemOffered": { "@type": "Service", "name": "Спа ритуал: коса, брада и лице" } }
     ]
   },
   "potentialAction": {
     "@type": "ReserveAction",
     "target": {
       "@type": "EntryPoint",
-      "urlTemplate": "https://n1313281.alteg.io/company/1189021/personal/menu?o=m2672706",
+      "urlTemplate": "https://zeus-barbershop.altegio.me/company/650700/personal/select-services?o=m2232116",
       "actionPlatform": ["http://schema.org/DesktopWebPlatform", "http://schema.org/MobileWebPlatform"]
     },
     "result": { "@type": "Reservation", "name": "Запазен час" }
@@ -175,12 +180,12 @@
     </div>
 
     <div class="hero__text">
-      <p class="hero__kick"><span data-i18n="heroKick">Chief barber · Варна</span><i aria-hidden="true"></i><span data-i18n="heroSince">от 2022</span></p>
+      <p class="hero__kick"><span data-i18n="heroKick">Chief barber · Варна</span><i aria-hidden="true"></i><span data-i18n="heroSince">7 години опит</span></p>
       <h1 class="hero__name" id="heroName" data-i18n="heroName">Владислав<br>Златов</h1>
       <p class="hero__lead" data-i18n="heroLead">Чисти преходи, брада, която стои сама, и кралско бръснене. Стрижа и уча барбери.</p>
       <div class="hero__act">
         <a class="btn btn--primary btn--xl hero__cta" id="heroCta" href="#" target="_blank" rel="noopener"><span data-i18n="cta">Запази час</span><svg class="scis btn__scis" viewBox="0 0 64 32" width="28" height="14" aria-hidden="true"><use href="#scis"/></svg></a>
-        <p class="hero__from"><span data-i18n="heroFrom">от</span> <b>25 €</b></p>
+        <p class="hero__from"><span data-i18n="heroFrom">от</span> <b id="heroFromVal">25 €</b></p>
       </div>
     </div>
 
@@ -225,23 +230,30 @@
   <div class="fade fade--in" aria-hidden="true"></div>
   <section class="paper" id="services">
     <div class="sec sec--services">
-      <div class="sec__head">
+      <div class="sec__head sec__head--tight">
         <p class="sec__num">01</p>
         <h2 class="sec__title" data-i18n="servicesTitle">Услуги и цени</h2>
-        <p class="sec__meta" id="svcsRange">25 — 45 €</p>
+        <p class="sec__meta" id="svcsRange">25 — 65 €</p>
         <p class="sec__note" data-i18n="servicesNote">Цените са крайни. Плащане на място.</p>
       </div>
 
-      <ol class="svcs" id="svcs"></ol>
+      <!-- Прайс: три колонки (коса / брада / комплекси), описание раскрывается по нажатию на строку -->
+      <div class="price" id="svcs"></div>
 
       <noscript>
         <ul class="svcs-fallback">
           <li>Мъжко подстригване — 60 мин — 30 € (58.67 лв)</li>
           <li>Мъжко подстригване за дълга коса — 60 мин — 35 € (68.45 лв)</li>
           <li>Подстригване и камуфлиране на коса — 90 мин — 45 € (88.01 лв)</li>
-          <li>Кралско оформяне на брада — 45 мин — 25 € (48.90 лв)</li>
-          <li>Оформяне и камуфлиране на брада — 60 мин — 35 € (68.45 лв)</li>
+          <li>Мъжко подстригване с дизайн — 60 мин — 45 € (88.01 лв)</li>
           <li>Кралско бръснене — 30 мин — 25 € (48.90 лв)</li>
+          <li>Кралско оформяне на брада — 60 мин — 25 € (48.90 лв)</li>
+          <li>Оформяне и камуфлиране на брада — 60 мин — 35 € (68.45 лв)</li>
+          <li>Експрес: коса и брада — 60 мин — 40 € (78.23 лв)</li>
+          <li>Оформяне на брада и бръснене на глава — 60 мин — 40 € (78.23 лв)</li>
+          <li>Кралски комплекс: подстригване и брада — 90 мин — 50 € (97.79 лв)</li>
+          <li>Комплекс: подстригване, камуфлиране и оформяне на брада — 90 мин — 60 € (117.35 лв)</li>
+          <li>Спа ритуал: коса, брада и лице — 120 мин — 65 € (127.13 лв)</li>
         </ul>
       </noscript>
     </div>
@@ -256,7 +268,7 @@
       <p class="sec__meta" data-i18n="workMeta">Варна</p>
       <p class="sec__note" data-i18n="workNote">Кадри от стола. Без чужди снимки.</p>
     </div>
-    <div class="grid" id="works"></div>
+    <div class="bento" id="works"></div>
   </section>
 
   <div class="cut" aria-hidden="true"><span class="cut__dash"></span><span class="cut__done"></span><svg class="scis cut__scis" viewBox="0 0 64 32" width="44" height="22"><use href="#scis"/></svg></div>
@@ -264,21 +276,36 @@
   <!-- ================= ОБУЧЕНИЯ: сцена и прожектор ================= -->
   <section class="stage" id="academy">
     <div class="stage__light" aria-hidden="true"></div>
+    <div class="stage__beams" aria-hidden="true"><i></i><i></i><i></i></div>
+    <p class="stage__ghost" aria-hidden="true"><span>Zeus Beauty Academy · Zeus Beauty Academy · Zeus Beauty Academy · </span></p>
     <figure class="stage__fig">
-      <img src="images/stage-solo-420.webp"
-           srcset="images/stage-solo-420.webp 336w, images/stage-solo-640.webp 512w"
-           sizes="(min-width:900px) 30vw, 70vw"
-           width="512" height="853" loading="lazy" decoding="async"
-           alt="Владислав Златов води семинар за барбери на сцена">
+      <svg class="stage__halo" viewBox="0 0 400 400" aria-hidden="true">
+        <circle class="stage__disc" cx="200" cy="200" r="168"/>
+        <circle class="stage__arc" cx="200" cy="200" r="184" pathLength="100"/>
+        <circle class="stage__ticks" cx="200" cy="200" r="196"/>
+      </svg>
+      <img src="images/stage-duo-560.webp"
+           srcset="images/stage-duo-560.webp 560w, images/stage-duo-900.webp 900w"
+           sizes="(min-width:900px) 38vw, 88vw"
+           width="900" height="1024" loading="lazy" decoding="async"
+           data-i18n-attr="alt:academyAlt"
+           alt="Владислав Златов с курсист и сертификат от Zeus Academy">
+      <svg class="stage__seal" viewBox="0 0 120 120" aria-hidden="true">
+        <defs><path id="sealPath" d="M60 60m-46 0a46 46 0 1 1 92 0a46 46 0 1 1 -92 0"/></defs>
+        <circle cx="60" cy="60" r="58"/>
+        <text><textPath href="#sealPath" startOffset="0" textLength="284" lengthAdjust="spacing">ZEUS BEAUTY ACADEMY · VARNA · EDUCATOR · </textPath></text>
+        <use href="#scis" x="38" y="49" width="44" height="22"/>
+      </svg>
     </figure>
     <div class="stage__text">
       <div class="sec__head">
         <p class="sec__num">03</p>
         <h2 class="sec__title" data-i18n="academyTitle">Уча барбери</h2>
-        <p class="sec__meta" data-i18n="academyTag">Семинари и академии</p>
+        <p class="sec__meta" data-i18n="academyTag">Zeus Beauty Academy</p>
       </div>
       <p class="lead" data-i18n="academyLead">Освен зад стола стоя и на сцената.</p>
-      <p data-i18n="academyText">Водя семинари и академии за барбери — показвам техники, работя на живо пред зала и помагам на начинаещи да излязат от нивото, на което са заседнали.</p>
+      <p data-i18n="academyText">Преподавам в Zeus Beauty Academy и водя семинари за барбери.</p>
+      <ul class="stage__facts" id="academyFacts"></ul>
       <a class="btn btn--ghost" id="academyCta" href="#" target="_blank" rel="noopener" data-i18n="academyCta">Питай за обучение</a>
     </div>
   </section>
@@ -287,6 +314,7 @@
   <section class="sec sec--events is-hidden" id="events" aria-labelledby="eventsTitle">
     <h3 class="evs__title" id="eventsTitle" data-i18n="eventsTitle">Сертификати и събития</h3>
     <ul class="evs" id="eventsList"></ul>
+    <p class="swipe-hint" aria-hidden="true" data-i18n="reviewsHint">Плъзни настрани</p>
   </section>
 
   <!-- ================= ЗА МЕН ================= -->
@@ -302,7 +330,7 @@
       <div class="sec__head">
         <p class="sec__num">04</p>
         <h2 class="sec__title" data-i18n="aboutTitle">За мен</h2>
-        <p class="sec__meta" data-i18n="aboutMeta">от 2022</p>
+        <p class="sec__meta" data-i18n="aboutMeta">Одеса · Варна</p>
       </div>
       <p class="lead" data-i18n="aboutLead">Работя бавно и гледам формата от всички страни, преди да пусна машинката.</p>
       <p data-i18n="aboutText">Казвам се Владислав. Стрижа във Варна от 2022. Обичам чисти преходи и брада, която стои сама, без всеки ден да я оправяш. Говорим на български, руски или английски — както ти е удобно.</p>
@@ -318,9 +346,11 @@
       <p class="sec__num">05</p>
       <h2 class="sec__title" data-i18n="reviewsTitle">Отзиви</h2>
       <p class="sec__meta" id="reviewsMeta"></p>
-      <p class="sec__note" data-i18n="reviewsNote">Така изглежда секцията. Долните три карти са макет — истинските отзиви идват на тяхно място.</p>
+      <p class="sec__note" data-i18n="reviewsNote">Отзиви от системата за онлайн запис. Публикувани са дума по дума, на езика на клиента.</p>
     </div>
-    <ul class="reviews" id="reviewsList"></ul>
+    <div class="score" id="reviewsScore"></div>
+    <ul class="rvws" id="reviewsList"></ul>
+    <p class="swipe-hint" aria-hidden="true" data-i18n="reviewsHint">Плъзни настрани</p>
   </section>
 
   <div class="cut" aria-hidden="true"><span class="cut__dash"></span><span class="cut__done"></span><svg class="scis cut__scis" viewBox="0 0 64 32" width="44" height="22"><use href="#scis"/></svg></div>
