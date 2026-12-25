@@ -178,6 +178,35 @@
     });
   }
 
+  /* ---------- 4a. Сертификаты и события ---------------------------------- */
+  function renderEvents() {
+    var sec = document.getElementById('events');
+    var box = document.getElementById('eventsList');
+    if (!sec || !box) return;
+    var items = C.events || [];
+    sec.classList.toggle('is-hidden', !items.length);
+    box.innerHTML = '';
+    items.forEach(function (w) {
+      var li = el('li', 'ev');
+      var fig = document.createElement('figure');
+      var img = document.createElement('img');
+      img.src = 'images/' + w.src + '-360.webp';
+      img.srcset = 'images/' + w.src + '-360.webp 360w, images/' + w.src + '-640.webp 640w';
+      img.sizes = '(min-width:900px) 22vw, 46vw';
+      img.width = 640; img.height = 800;
+      img.loading = 'lazy';
+      img.decoding = 'async';
+      img.alt = (w.alt && (w.alt[lang] || w.alt.bg)) || '';
+      var frame = el('div', 'work__frame');
+      frame.appendChild(img);
+      fig.appendChild(frame);
+      var cap = w.cap && (w.cap[lang] || w.cap.bg);
+      if (cap) fig.appendChild(el('figcaption', null, cap));
+      li.appendChild(fig);
+      box.appendChild(li);
+    });
+  }
+
   /* ---------- 4b. Отзывы ---------------------------------------------------
      Секция появляется только если есть настоящие отзывы, либо если
      явно включён режим примера. В режиме примера каждая карточка несёт
@@ -386,6 +415,7 @@
     applyText();
     renderServices();
     renderWorks();
+    renderEvents();
     renderReviews();
     applyLinks();
     /* fx.js слушает это событие и заново подключает анимации к новым узлам */

@@ -210,15 +210,30 @@ window.CONFIG = {
 
   /* --- Работы -------------------------------------------------------------
      src — имя файла без размера и расширения (в папке images лежат две
-     версии: -460 и -720). alt — подпись для поисковика и для незрячих. */
+     версии: -460 и -720). alt — подпись для поисковика и для незрячих.
+     На телефоне первое фото идёт во всю ширину, остальные — в две колонки. */
   works: [
+    { src: "work-harbour", w: 720, h: 900, alt: { bg: "Нисък фейд в профил, мъжко подстригване, Варна", ru: "Низкий фейд в профиль, мужская стрижка, Варна", uk: "Низький фейд у профіль, чоловіча стрижка, Варна", en: "Low fade in profile, men's haircut, Varna" }, cap: { bg: "Нисък фейд, профил", ru: "Низкий фейд, профиль", uk: "Низький фейд, профіль", en: "Low fade, profile" } },
+    { src: "work-mirror", w: 720, h: 900, alt: { bg: "Владислав Златов и клиент пред огледалото в Barbershop Zeus, Варна", ru: "Владислав Златов и клиент у зеркала в Barbershop Zeus, Варна", uk: "Владислав Златов і клієнт біля дзеркала в Barbershop Zeus, Варна", en: "Vladyslav Zlatov and a client at the mirror, Barbershop Zeus, Varna" }, cap: { bg: "В огледалото, Zeus", ru: "В зеркале, Zeus", uk: "У дзеркалі, Zeus", en: "In the mirror, Zeus" } },
+    { src: "work-flow", w: 720, h: 900, alt: { bg: "Дълга коса, сресана назад, мъжко подстригване, Варна", ru: "Длинные волосы, зачёсанные назад, мужская стрижка, Варна", uk: "Довге волосся, зачесане назад, чоловіча стрижка, Варна", en: "Long hair swept back, men's haircut, Varna" }, cap: { bg: "Дълга коса назад", ru: "Длинные волосы назад", uk: "Довге волосся назад", en: "Long hair, swept back" } },
+    { src: "work-lowfade", w: 720, h: 900, alt: { bg: "Дроп фейд отблизо с оформена брада, Варна", ru: "Дроп-фейд крупным планом с оформленной бородой, Варна", uk: "Дроп-фейд зблизька з оформленою бородою, Варна", en: "Drop fade up close with a shaped beard, Varna" }, cap: { bg: "Дроп фейд и брада", ru: "Дроп-фейд и борода", uk: "Дроп-фейд і борода", en: "Drop fade & beard" } },
+    { src: "work-shag", w: 720, h: 900, alt: { bg: "Текстурно подстригване шаг, черно-бял кадър", ru: "Текстурная стрижка шэгги, чёрно-белый кадр", uk: "Текстурна стрижка шегі, чорно-білий кадр", en: "Textured shag haircut, black and white shot" }, cap: { bg: "Шаг, текстура", ru: "Шэгги, текстура", uk: "Шегі, текстура", en: "Shag, texture" } },
+    { src: "work-shop",   w: 670, h: 837, alt: { bg: "Готово подстригване, клиент в стола, Варна", ru: "Готовая стрижка, клиент в кресле, Варна", uk: "Готова стрижка, клієнт у кріслі, Варна", en: "Finished haircut, client in the chair, Varna" }, cap: { bg: "Готова работа", ru: "Готовая работа", uk: "Готова робота", en: "Finished" } },
     { src: "work-fade2",  w: 657, h: 822, alt: { bg: "Преход отблизо, машинка по тила, Варна", ru: "Переход крупным планом, машинка по затылку, Варна", uk: "Перехід крупним планом, машинка по потилиці, Варна", en: "Close-up fade, clipper at the nape, Varna" }, cap: { bg: "Преходът отблизо", ru: "Переход крупно", uk: "Перехід зблизька", en: "The fade, up close" } },
-    { src: "work-fade",   w: 664, h: 830, alt: { bg: "Фейд отзад, мъжко подстригване, Варна", ru: "Фейд сзади, мужская стрижка, Варна", uk: "Фейд ззаду, чоловіча стрижка, Варна", en: "Back fade, men's haircut, Varna" }, cap: { bg: "Фейд отзад", ru: "Фейд сзади", uk: "Фейд ззаду", en: "Back fade" } },
-    { src: "work-temple", w: 720, h: 900, alt: { bg: "Работа с машинка по слепоочието, Варна", ru: "Работа машинкой у виска, Варна", uk: "Робота машинкою біля скроні, Варна", en: "Clipper work at the temple, Varna" }, cap: { bg: "Преход при слепоочието", ru: "Переход у виска", uk: "Перехід біля скроні", en: "Transition at the temple" } },
-    { src: "work-over",   w: 640, h: 800, alt: { bg: "Владислав Златов подстригва клиент, Варна", ru: "Владислав Златов стрижёт клиента, Варна", uk: "Владислав Златов стриже клієнта, Варна", en: "Vladyslav Zlatov cutting a client, Varna" }, cap: { bg: "В работа", ru: "В работе", uk: "У роботі", en: "Mid-cut" } },
     { src: "work-cut",    w: 660, h: 825, alt: { bg: "Владислав Златов зад стола в залата, Варна", ru: "Владислав Златов за креслом в зале, Варна", uk: "Владислав Златов за кріслом у залі, Варна", en: "Vladyslav Zlatov behind the chair, Varna" }, cap: { bg: "Зад стола", ru: "За креслом", uk: "За кріслом", en: "Behind the chair" } },
-    { src: "work-shop",   w: 670, h: 837, alt: { bg: "Готово подстригване, клиент в стола, Варна", ru: "Готовая стрижка, клиент в кресле, Варна", uk: "Готова стрижка, клієнт у кріслі, Варна", en: "Finished haircut, client in the chair, Varna" }, cap: { bg: "Готова работа", ru: "Готовая работа", uk: "Готова робота", en: "Finished" } }
+    { src: "work-fade",   w: 664, h: 830, alt: { bg: "Фейд отзад, мъжко подстригване, Варна", ru: "Фейд сзади, мужская стрижка, Варна", uk: "Фейд ззаду, чоловіча стрижка, Варна", en: "Back fade, men's haircut, Varna" }, cap: { bg: "Фейд отзад", ru: "Фейд сзади", uk: "Фейд ззаду", en: "Back fade" } }
   ],
+
+  /* --- Сертификаты и события ------------------------------------------------
+     Полоса фото под блоком «Обучения». src — имя файла без размера
+     (в images лежат версии -360 и -640). Пустой список — блок не выводится. */
+  events: [
+    { src: "ev-student",  alt: { bg: "Владислав Златов връчва сертификат на ученик след курс за оформяне на брада", ru: "Владислав Златов вручает сертификат ученику после курса по оформлению бороды", uk: "Владислав Златов вручає сертифікат учневі після курсу з оформлення бороди", en: "Vladyslav Zlatov hands a certificate to a student after a beard shaping course" }, cap: { bg: "Сертификат за ученик · курс за брада", ru: "Сертификат ученику · курс по бороде", uk: "Сертифікат учневі · курс із бороди", en: "Student certificate · beard course" } },
+    { src: "ev-cutcraft", alt: { bg: "Владислав Златов със сертификат от Cut Craft workshop", ru: "Владислав Златов с сертификатом воркшопа Cut Craft", uk: "Владислав Златов із сертифікатом воркшопу Cut Craft", en: "Vladyslav Zlatov with a Cut Craft workshop certificate" }, cap: { bg: "Сертификат · Cut Craft workshop", ru: "Сертификат · воркшоп Cut Craft", uk: "Сертифікат · воркшоп Cut Craft", en: "Certificate · Cut Craft workshop" } },
+    { src: "ev-double",   alt: { bg: "Група барбери със сертификати след обучението Double Trouble Vol. 2", ru: "Группа барберов с сертификатами после обучения Double Trouble Vol. 2", uk: "Група барберів із сертифікатами після навчання Double Trouble Vol. 2", en: "Group of barbers with certificates after Double Trouble Vol. 2" }, cap: { bg: "Обучение Double Trouble Vol. 2", ru: "Обучение Double Trouble Vol. 2", uk: "Навчання Double Trouble Vol. 2", en: "Double Trouble Vol. 2 training" } },
+    { src: "ev-brick",    alt: { bg: "Владислав Златов на барбер шоу", ru: "Владислав Златов на барбер-шоу", uk: "Владислав Златов на барбер-шоу", en: "Vladyslav Zlatov at a barber show" }, cap: { bg: "На барбер шоу", ru: "На барбер-шоу", uk: "На барбер-шоу", en: "At a barber show" } }
+  ],
+
 
 
   /* --- Тексты сайта на четырёх языках ---------------------------------------
@@ -280,6 +295,7 @@ window.CONFIG = {
       academyLead: "Освен зад стола стоя и на сцената.",
       academyText: "Водя семинари и академии за барбери — показвам техники, работя на живо пред зала и помагам на начинаещи да излязат от нивото, на което са заседнали.",
       academyTag: "Семинари и академии",
+      eventsTitle: "Сертификати и събития",
 
       aboutTitle: "За мен",
       aboutText: "Казвам се Владислав. Стрижа във Варна от 2022. Обичам чисти преходи и брада, която стои сама, без всеки ден да я оправяш. Говорим на български, руски, украински или английски — както ти е удобно.",
@@ -358,6 +374,7 @@ window.CONFIG = {
       academyLead: "Кроме кресла у меня есть сцена.",
       academyText: "Веду семинары и академии для барберов — показываю техники, работаю вживую перед залом и помогаю новичкам сойти с уровня, на котором они застряли.",
       academyTag: "Семинары и академии",
+      eventsTitle: "Сертификаты и события",
 
       aboutTitle: "Обо мне",
       aboutText: "Меня зовут Владислав. Стригу в Варне с 2022. Люблю чистые переходы и бороду, которая держится сама, без ежедневной возни. Говорим по-болгарски, по-русски, по-украински или по-английски — как удобнее.",
@@ -436,6 +453,7 @@ window.CONFIG = {
       academyLead: "Окрім крісла, у мене є сцена.",
       academyText: "Проводжу семінари та академії для барберів — показую техніки, працюю наживо перед залом і допомагаю новачкам зійти з рівня, на якому вони застрягли.",
       academyTag: "Семінари та академії",
+      eventsTitle: "Сертифікати та події",
 
       aboutTitle: "Про мене",
       aboutText: "Мене звати Владислав. Стрижу у Варні з 2022. Люблю чисті переходи і бороду, яка тримається сама, без щоденної мороки. Говоримо болгарською, російською, українською або англійською — як зручніше.",
@@ -514,6 +532,7 @@ window.CONFIG = {
       academyLead: "Besides the chair, there's the stage.",
       academyText: "I run seminars and academies for barbers — I show techniques, work live in front of a room, and help beginners get past the level they're stuck on.",
       academyTag: "Seminars & academies",
+      eventsTitle: "Certificates & events",
 
       aboutTitle: "About me",
       aboutText: "I'm Vladyslav. I've been cutting in Varna since 2022. I like clean fades and a beard that holds by itself, without daily fixing. We can speak Bulgarian, Russian, Ukrainian or English — whichever suits you.",

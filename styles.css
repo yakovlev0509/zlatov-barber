@@ -509,6 +509,13 @@ html:not(.js) .hero::before{
 }
 .grid figure{ position:relative; display:grid; gap:.7rem; align-content:start; }
 .grid figure:nth-child(even){ transform:translateY(2.5rem); }
+/* телефон: первая работа во всю ширину, дальше две колонки */
+@media (max-width:639.98px){
+  .grid figure:first-child{ grid-column:1 / -1; }
+  .grid figure:first-child img{ aspect-ratio:1 / 1; object-position:50% 30%; }
+  .grid figure:nth-child(even){ transform:none; }
+  .grid figure:nth-child(odd):not(:first-child){ transform:translateY(2.5rem); }
+}
 .work__frame{ position:relative; overflow:hidden; border-radius:4px; background:var(--ink-3); }
 .work__frame img{
   width:100%; aspect-ratio:4/5; object-fit:cover; display:block;
@@ -526,6 +533,23 @@ html:not(.js) .hero::before{
   text-transform:uppercase; color:var(--mute); line-height:1.4;
 }
 .grid figcaption b{ color:var(--gold); font-weight:500; }
+
+/* ---------- Сертификаты и события ---------- */
+.sec--events{ padding-top:clamp(2.5rem,6vw,4.5rem); }
+.evs__title{
+  display:flex; align-items:center; gap:.9rem; margin:0 0 1.4rem;
+  font-family:var(--mono); font-weight:400; font-size:var(--t-micro); letter-spacing:.14em; text-transform:uppercase; color:var(--gold);
+}
+.evs__title::after{ content:""; flex:1; height:1px; background:var(--line); }
+.evs{ list-style:none; margin:0; padding:0; display:grid; grid-template-columns:repeat(2,1fr); column-gap:clamp(.6rem,2vw,1.4rem); row-gap:1.6rem; }
+.evs figure{ margin:0; display:grid; gap:.6rem; align-content:start; }
+.evs figcaption{ font-family:var(--mono); font-size:.62rem; letter-spacing:.09em; text-transform:uppercase; color:var(--mute); line-height:1.45; }
+@media (hover:hover){
+  .evs figure:hover img{ filter:none; transform:scale(1.04); }
+  .evs figure:hover .work__frame::after{ transform:none; }
+  .evs figure:hover figcaption{ color:var(--bone); }
+}
+@media (min-width:900px){ .evs{ grid-template-columns:repeat(4,1fr); } }
 @media (hover:hover){
   .grid figure:hover img{ filter:none; transform:scale(1.05); }
   .grid figure:hover .work__frame::after{ transform:none; }
