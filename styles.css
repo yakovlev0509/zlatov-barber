@@ -655,7 +655,7 @@ html:not(.js) .hero::before{
   background:var(--ink-2); border:1px solid var(--line); transition:border-color .25s var(--ease);
 }
 @media (hover:hover){ .mapcard:hover{ border-color:var(--gold-deep); } .mapcard:hover .mapcard__field{ transform:scale(1.06); } }
-.mapcard__field{ position:absolute; inset:0; background:url("images/map-zeus-720.webp") 50% 44% / cover no-repeat; background-image:image-set(url("images/map-zeus-720.webp") 1x, url("images/map-zeus.webp") 2x); opacity:.95; transition:transform 1.2s var(--ease-out); }
+.mapcard__field{ position:absolute; inset:0; background:url("images/map-zeus-720.webp?v=2") 50% 44% / cover no-repeat; background-image:image-set(url("images/map-zeus-720.webp?v=2") 1x, url("images/map-zeus.webp?v=2") 2x); opacity:.95; transition:transform 1.2s var(--ease-out); }
 .mapcard__cross{
   position:absolute; inset:0; opacity:.4;
   background:
