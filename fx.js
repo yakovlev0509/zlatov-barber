@@ -433,6 +433,13 @@
     var sticky = document.getElementById('sticky'), hero = $('.hero');
     var portrait = $('.hero__mirror img'), word = $('.ftr__word');
     var idle = 0, tick = false;
+    var wordTo = 0, wordNow = 0, wordRaf = 0;
+    function wordStep() {
+      wordNow += (wordTo - wordNow) * 0.12;
+      if (Math.abs(wordTo - wordNow) < 0.05) { wordNow = wordTo; wordRaf = 0; }
+      else wordRaf = requestAnimationFrame(wordStep);
+      word.style.transform = 'translate3d(' + wordNow.toFixed(2) + 'px,0,0)';
+    }
 
     function update() {
       tick = false;
@@ -443,8 +450,9 @@
       if (!REDUCED) {
         if (portrait && y < vh * 1.2) portrait.style.translate = '0 ' + (y * 0.07).toFixed(1) + 'px';
         if (word) {
-          var r = word.getBoundingClientRect();
-          if (r.top < vh && r.bottom > 0) word.style.transform = 'translateX(' + ((r.top - vh * .5) * 0.06).toFixed(1) + 'px)';
+          /* цель считаем от родителя (он не двигается), а само слово плавно догоняет её */
+          var r = word.parentElement.getBoundingClientRect();
+          if (r.top < vh && r.bottom > 0) { wordTo = Math.round((r.top - vh * .5) * 0.06); if (!wordRaf) wordRaf = requestAnimationFrame(wordStep); }
         }
       }
     }

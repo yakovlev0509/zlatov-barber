@@ -290,12 +290,15 @@
            width="900" height="1024" loading="lazy" decoding="async"
            data-i18n-attr="alt:academyAlt"
            alt="Владислав Златов с курсист и сертификат от Zeus Academy">
-      <svg class="stage__seal" viewBox="0 0 120 120" aria-hidden="true">
-        <defs><path id="sealPath" d="M60 60m-46 0a46 46 0 1 1 92 0a46 46 0 1 1 -92 0"/></defs>
-        <circle cx="60" cy="60" r="58"/>
-        <text><textPath href="#sealPath" startOffset="0" textLength="284" lengthAdjust="spacing">ZEUS BEAUTY ACADEMY · VARNA · EDUCATOR · </textPath></text>
-        <use href="#scis" x="38" y="49" width="44" height="22"/>
-      </svg>
+      <!-- печать: кольцо с текстом вращается целиком, ножницы в центре стоят на месте -->
+      <div class="stage__seal" aria-hidden="true">
+        <svg class="stage__seal-ring" viewBox="0 0 120 120">
+          <defs><path id="sealPath" d="M60 60m-46 0a46 46 0 1 1 92 0a46 46 0 1 1 -92 0"/></defs>
+          <circle cx="60" cy="60" r="58"/>
+          <text><textPath href="#sealPath" startOffset="0" textLength="289" lengthAdjust="spacing">ZEUS BEAUTY ACADEMY · VARNA · EDUCATOR ·</textPath></text>
+        </svg>
+        <svg class="scis stage__seal-scis" viewBox="0 0 64 32"><use href="#scis"/></svg>
+      </div>
     </figure>
     <div class="stage__text">
       <div class="sec__head">

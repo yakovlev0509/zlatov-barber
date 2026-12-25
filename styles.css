@@ -774,12 +774,12 @@ html:not(.js) .hero::before{
   fill:none; stroke:var(--gold-deep); stroke-width:7; stroke-dasharray:1 9.263;
   transform-box:fill-box; transform-origin:center; animation:spin 90s linear infinite;
 }
-.stage__seal{ position:absolute; right:0; top:0; width:clamp(84px,25%,124px); color:var(--gold); }
-.stage__seal circle{ fill:#050505; stroke:var(--gold-deep); stroke-width:1; }
-.stage__seal text{
-  font-family:var(--mono); font-size:9.4px; letter-spacing:.08em; fill:currentColor;
-  transform-box:view-box; transform-origin:center; animation:spin 24s linear infinite;
-}
+.stage__seal{ position:absolute; right:0; top:0; width:clamp(84px,25%,124px); aspect-ratio:1; color:var(--gold); }
+/* вращается весь слой целиком — браузер двигает готовую картинку, а не перерисовывает текст */
+.stage__seal-ring{ display:block; width:100%; height:100%; animation:spin 26s linear infinite; will-change:transform; backface-visibility:hidden; }
+.stage__seal-ring circle{ fill:#050505; stroke:var(--gold-deep); stroke-width:1; }
+.stage__seal-ring text{ font-family:var(--mono); font-size:9.4px; fill:currentColor; }
+.stage__seal-scis{ position:absolute; left:50%; top:50%; width:36%; height:auto; translate:-50% -50%; }
 @keyframes spin{ to{ transform:rotate(360deg); } }
 .fx .stage__fig img{ opacity:0; translate:0 7%; }
 .fx .stage__fig .stage__disc{ transform:scale(.55); opacity:0; }
@@ -975,6 +975,7 @@ html:not(.js) .hero::before{
   background:linear-gradient(to bottom, rgba(226,176,74,.85), rgba(226,176,74,.12) 62%, rgba(226,176,74,0) 92%);
   -webkit-background-clip:text; background-clip:text;
   padding-top:.1em; margin-bottom:-.02em;
+  will-change:transform; backface-visibility:hidden;
 }
 .ftr__row{
   max-width:var(--maxw); margin:0 auto; padding:1.4rem var(--pad) 2.5rem;
@@ -1144,7 +1145,7 @@ html:not(.js) .sticky, .sticky.is-on{ transform:none; }
   .fx .rv,.fx .rv-title,.fx .rv-img{ opacity:1; transform:none; clip-path:none; }
   .fx .work .work__frame{ clip-path:none; }
   .work__blade,.stage__beams{ display:none; }
-  .stage__ticks,.stage__seal text,.swipe-hint::after{ animation:none; }
+  .stage__ticks,.stage__seal-ring,.swipe-hint::after{ animation:none; }
   .fx .rv-img img{ transform:none; }
 }
 
