@@ -113,7 +113,9 @@
      Каждый «волос» — короткий штрих. Длина штриха = длина волоса.
      Внизу 0 (точки), наверху полная длина — это и есть фейд.
      При загрузке машинка проходит три раза и выстригает переход,
-     дальше курсор (или палец) сам работает как машинка. Волосы отрастают. */
+     дальше на компьютере курсор работает как машинка, а на телефоне
+     (мышки нет) машинка сама бродит по фону и стрижёт. Волосы отрастают.
+     Машинка лежит под текстом и фото (z-index в styles.css). */
   function initHair() {
     var hero = $('.hero'), cv = document.getElementById('hair'), clip = document.getElementById('clipper');
     if (!hero || !cv || !cv.getContext) return null;
@@ -123,6 +125,8 @@
     var cutter = { on: false, x: 0, y: 0, r: 60, band: 0 };   // активная машинка
     var ptr = { x: 0, y: 0, tx: 0, ty: 0, ang: 0, live: false, seen: false };
     var auto = false;
+    /* свободный ход машинки на телефоне */
+    var roam = { on: false, x: 0, y: 0, tx: 0, ty: 0, h: Math.PI, sp: 90, until: 0, last: 0 };
 
     function base(y) { return smooth(0.95, 0.36, y / H); }
 
@@ -202,6 +206,21 @@
         placeClipper(ptr.x, ptr.y, ptr.ang);
       }
 
+      if (roam.on && !auto) {
+        var dt = Math.min(50, now - (roam.last || now)) / 1000; roam.last = now;
+        var ddx = roam.tx - roam.x, ddy = roam.ty - roam.y;
+        if (ddx * ddx + ddy * ddy < 2500 || now > roam.until) { roamTarget(now); ddx = roam.tx - roam.x; ddy = roam.ty - roam.y; }
+        var want = Math.atan2(ddy, ddx), dh = want - roam.h;
+        while (dh > Math.PI) dh -= 2 * Math.PI;
+        while (dh < -Math.PI) dh += 2 * Math.PI;
+        /* поворачивает плавно и слегка рыскает — ход получается живой, не по линейке */
+        roam.h += clamp(dh, -2.4 * dt, 2.4 * dt) + Math.sin(now * .0021) * .9 * dt;
+        roam.x += Math.cos(roam.h) * roam.sp * dt; roam.y += Math.sin(roam.h) * roam.sp * dt;
+        cutter.on = true; cutter.x = roam.x; cutter.y = roam.y; cutter.r = W < 700 ? 38 : 50; cutter.band = 0;
+        placeClipper(roam.x, roam.y, roam.h + Math.PI / 2);
+        busy = true;
+      }
+
       var r2 = cutter.r * cutter.r;
       for (i = 0; i < n; i++) {
         s = strands[i];
@@ -225,10 +244,23 @@
         if (s.grow) busy = true;
       }
       draw();
-      if (busy || auto || (ptr.live && Math.abs(ptr.tx - ptr.x) + Math.abs(ptr.ty - ptr.y) > .5)) requestAnimationFrame(tick);
+      if (busy || auto || roam.on || (ptr.live && Math.abs(ptr.tx - ptr.x) + Math.abs(ptr.ty - ptr.y) > .5)) requestAnimationFrame(tick);
       else running = false;
     }
     function start() { if (!running && visible) { running = true; requestAnimationFrame(tick); } }
+
+    function roamTarget(now) {
+      roam.tx = W * (.04 + Math.random() * .92);
+      roam.ty = H * (.14 + Math.random() * .8);
+      roam.sp = (W < 700 ? 78 : 110) * (.8 + Math.random() * .5);
+      roam.until = now + 5200;
+    }
+    function startRoam(x, y, h) {
+      roam.x = x; roam.y = y; roam.h = h; roam.last = 0; roam.on = true;
+      roamTarget(performance.now());
+      if (clip) clip.classList.add('is-on');
+      start();
+    }
 
     function placeClipper(x, y, ang) {
       if (!clip) return;
@@ -241,13 +273,15 @@
       if (REDUCED) { strands.forEach(function (s) { s.l = s.t = s.b; }); draw(); if (done) done(); return; }
       auto = true; start();
       var rows = [0.90, 0.72, 0.54], i = 0;
+      placeClipper(-70, rows[0] * H, Math.PI / 2);   // сначала ставим за край, потом показываем
       if (clip) clip.classList.add('is-on');
       (function pass() {
         if (i >= rows.length) {
           auto = false; cutter.on = false;
-          if (clip) clip.classList.remove('is-on');
           strands.forEach(function (s) { s.t = Math.min(s.t, s.b); });
-          start();
+          /* без мышки машинка не уходит, а продолжает стричь сама */
+          if (!FINE) startRoam(i % 2 ? W + 70 : -70, rows[rows.length - 1] * H, i % 2 ? Math.PI : 0);
+          else { if (clip) clip.classList.remove('is-on'); start(); }
           if (done) done();
           return;
         }
@@ -265,16 +299,15 @@
     /* курсор и палец */
     function local(e) { var r = hero.getBoundingClientRect(); return { x: e.clientX - r.left, y: e.clientY - r.top }; }
     function overControl(e) { return !!(e.target && e.target.closest && e.target.closest('a,button')); }
-    if (!REDUCED) {
+    if (!REDUCED && FINE) {
       hero.addEventListener('pointermove', function (e) {
         if (auto) return;
         var p = local(e);
         ptr.tx = p.x; ptr.ty = p.y;
         if (!ptr.live) { ptr.x = p.x; ptr.y = p.y; }
-        var show = e.pointerType !== 'touch' && FINE && !overControl(e);
+        var show = e.pointerType !== 'touch' && !overControl(e);
         ptr.live = !overControl(e);
         if (clip) clip.classList.toggle('is-on', show);
-        hero.classList.toggle('is-cutting', show);
         if (!ptr.live) cutter.on = false;
         if (!ptr.seen && ptr.live) {
           ptr.seen = true;
@@ -286,7 +319,6 @@
       var leave = function () {
         ptr.live = false; cutter.on = false;
         if (clip && !auto) clip.classList.remove('is-on');
-        hero.classList.remove('is-cutting');
       };
       hero.addEventListener('pointerleave', leave);
       hero.addEventListener('pointerup', function (e) { if (e.pointerType === 'touch') leave(); });
@@ -296,6 +328,7 @@
     if ('IntersectionObserver' in window) {
       new IntersectionObserver(function (en) {
         visible = en[0].isIntersecting;
+        roam.last = 0;
         if (visible) start(); else running = false;
       }).observe(hero);
     }

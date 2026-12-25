@@ -188,7 +188,7 @@ p:last-child{ margin-bottom:0; }
 .lang{ display:flex; align-items:center; }
 .lang__btn{
   appearance:none; background:none; border:0;
-  min-width:40px; min-height:44px; padding:0 .3rem;
+  min-width:34px; min-height:44px; padding:0 .25rem;
   font-family:var(--mono); font-size:.72rem; letter-spacing:.1em;
   color:var(--bone-dim); cursor:pointer; transition:color .18s var(--ease);
 }
@@ -282,17 +282,17 @@ html:not(.js) .hero::before{
 .scale{ display:none; }
 
 .clipper{
-  position:absolute; left:0; top:0; z-index:6; width:48px; height:120px;
+  position:absolute; left:0; top:0; z-index:0; width:48px; height:120px;
   margin:-8px 0 0 -24px; color:var(--gold);
   pointer-events:none; opacity:0; will-change:transform;
   transition:opacity .25s var(--ease);
   filter:drop-shadow(0 6px 14px rgba(0,0,0,.6));
 }
 .clipper.is-on{ opacity:1; }
+/* на телефоне машинка работает фоном: приглушена, чтобы не спорить с текстом */
+@media (hover:none), (pointer:coarse){ .clipper.is-on{ opacity:.6; } }
 .clipper.is-on svg{ animation:buzz .07s linear infinite; }
 @keyframes buzz{ 0%{ transform:translateX(-.6px); } 50%{ transform:translateX(.6px); } 100%{ transform:translateX(-.6px); } }
-.hero.is-cutting{ cursor:none; }
-.hero.is-cutting a, .hero.is-cutting button{ cursor:pointer; }
 
 .hero__text{ position:relative; z-index:3; min-width:0; }
 .hero__kick{
@@ -655,7 +655,7 @@ html:not(.js) .hero::before{
   background:var(--ink-2); border:1px solid var(--line); transition:border-color .25s var(--ease);
 }
 @media (hover:hover){ .mapcard:hover{ border-color:var(--gold-deep); } .mapcard:hover .mapcard__field{ transform:scale(1.06); } }
-.mapcard__field{ position:absolute; inset:0; background:url("images/map-gold.svg") center / cover no-repeat; opacity:.7; transition:transform 1.2s var(--ease-out); }
+.mapcard__field{ position:absolute; inset:0; background:url("images/map-zeus-720.webp") 50% 44% / cover no-repeat; background-image:image-set(url("images/map-zeus-720.webp") 1x, url("images/map-zeus.webp") 2x); opacity:.95; transition:transform 1.2s var(--ease-out); }
 .mapcard__cross{
   position:absolute; inset:0; opacity:.4;
   background:
@@ -676,7 +676,9 @@ html:not(.js) .hero::before{
   background:linear-gradient(to top, rgba(12,11,9,.95), rgba(12,11,9,0));
 }
 .mapcard__city{ font-family:var(--display); font-weight:900; font-size:2rem; line-height:1; text-transform:uppercase; }
+.mapcard__addr{ font-size:.95rem; color:var(--bone); }
 .mapcard__coord{ font-family:var(--mono); font-size:var(--t-micro); color:var(--mute); }
+.mapcard__osm{ position:absolute; right:.5rem; top:.4rem; font-family:var(--mono); font-size:.55rem; letter-spacing:.04em; color:var(--mute); opacity:.8; }
 .mapcard__go{ font-family:var(--mono); font-size:var(--t-micro); color:var(--gold); letter-spacing:.06em; }
 
 /* ---------- Подвал ---------- */

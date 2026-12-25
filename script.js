@@ -8,7 +8,7 @@
   var C = window.CONFIG;
   if (!C) return;
 
-  var LANGS = ['bg', 'ru', 'en'];
+  var LANGS = ['bg', 'ru', 'uk', 'en'];
   var lang = 'bg';
 
   /* ---------- 1. Выбор языка --------------------------------------------- */
@@ -36,7 +36,7 @@
           '?text=' + encodeURIComponent(c.whatsappText[lang] || c.whatsappText.bg)
         : '',
       tel: c.phone ? 'tel:' + String(c.phone).replace(/[^\d+]/g, '') : '',
-      map: 'https://www.google.com/maps/search/?api=1&query=' + C.address.lat + ',' + C.address.lng
+      map: C.address.mapUrl || ('https://www.google.com/maps/search/?api=1&query=' + C.address.lat + ',' + C.address.lng)
     };
   }
 
@@ -279,8 +279,18 @@
       Math.abs(C.address.lat).toFixed(4) + '° ' + (C.address.lat >= 0 ? 'N' : 'S') + ' · ' +
       Math.abs(C.address.lng).toFixed(4) + '° ' + (C.address.lng >= 0 ? 'E' : 'W');
 
+    var city = lang === 'en' ? C.master.cityLat : C.master.city;
+    var st = C.address.street;
+    var street = C.address.exact && st ? (typeof st === 'string' ? st : (st[lang] || st.bg || '')) : '';
+    var place = C.address.exact && C.address.place ? C.address.place : '';
+
     var lp = document.getElementById('legPlaceVal');
-    if (lp) lp.textContent = (lang === 'en' ? C.master.cityLat : C.master.city) + ' · ' + coords;
+    if (lp) lp.textContent = street ? street + ', ' + city : city + ' · ' + coords;
+
+    var mcity = document.querySelector('.mapcard__city');
+    if (mcity) mcity.textContent = city;
+    var maddr = document.getElementById('mapAddr');
+    if (maddr) { maddr.textContent = [place, street].filter(Boolean).join(' · '); maddr.classList.toggle('is-hidden', !street); }
 
     var cc = document.getElementById('contactCoord');
     if (cc) cc.textContent = coords;
@@ -293,10 +303,10 @@
 
     /* адрес: показываем улицу только когда она реально есть */
     var addr = document.getElementById('addrVal');
-    if (addr && C.address.exact && C.address.street) {
-      var parts = [C.address.street];
+    if (addr && street) {
+      var parts = place ? [place, street] : [street];
       if (C.address.district) parts.push(C.address.district);
-      parts.push(C.master.city);
+      parts.push(city);
       var hint = C.address.landmark && C.address.landmark[lang];
       addr.textContent = parts.join(', ') + (hint ? '. ' + hint : '');
     }

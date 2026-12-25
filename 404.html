@@ -34,9 +34,14 @@
 <body>
 <main class="e404">
   <p class="e404__num" aria-hidden="true">404</p>
-  <h1>Няма такава страница</h1>
-  <p class="t">Линкът е стар или сгрешен. Върни се в началото — там са цените и записът.</p>
-  <a class="btn btn--primary btn--xl" href="./">Към началото</a>
+  <h1 id="eT">Няма такава страница</h1>
+  <p class="t" id="eP">Линкът е стар или сгрешен. Върни се в началото — там са цените и записът.</p>
+  <a class="btn btn--primary btn--xl" id="eB" href="./">Към началото</a>
 </main>
+<script src="config.js"></script>
+<script>
+/* язык берём тот же, что выбран на главной */
+(function(){try{var l=localStorage.getItem("zl-lang"),t=window.CONFIG&&CONFIG.i18n[l];if(!t)return;document.documentElement.lang=l;document.title=t.err404;document.getElementById("eT").textContent=t.err404;document.getElementById("eP").textContent=t.err404Text;document.getElementById("eB").textContent=t.err404Back;}catch(e){}})();
+</script>
 </body>
 </html>
